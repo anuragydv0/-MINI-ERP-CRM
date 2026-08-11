@@ -11,3 +11,4 @@ frontend/.env.local
 backend/dist/
 backend/.env
 backend/.env.local
+/src/generated/prisma
