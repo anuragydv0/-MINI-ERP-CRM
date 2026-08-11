@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+
+frontend/dist/
+frontend/.env
+frontend/.env.local
+
+backend/dist/
+backend/.env
+backend/.env.local
