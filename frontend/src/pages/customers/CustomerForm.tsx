@@ -71,6 +71,9 @@ export const CustomerForm: React.FC = () => {
     
     // Formatting data for backend if needed
     const submitData = { ...formData };
+    if (submitData.followUpDate) {
+      submitData.followUpDate = new Date(submitData.followUpDate).toISOString();
+    }
     
     try {
       if (isEditMode && id) {
