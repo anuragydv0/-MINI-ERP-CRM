@@ -48,23 +48,23 @@ export const KpiCards: React.FC<KpiCardsProps> = ({
   ];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-unit-lg mb-unit-lg w-full">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6 w-full">
       {cards.map((card, index) => {
         const Icon = card.icon;
         
         return (
-          <div key={index} className="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col justify-between hover:shadow-popover transition-shadow min-h-[150px]">
-            <div className="flex justify-between items-start mb-4">
-              <span className="text-label-md font-label-md text-secondary">{card.title}</span>
-              <div className={`p-2 rounded-lg ${card.bgColor} ${card.color}`}>
-                <Icon size={20} />
+          <div key={index} className="bg-white border border-outline-variant rounded-lg p-4 flex flex-col justify-between hover:border-primary/30 transition-colors h-28 shadow-sm">
+            <div className="flex justify-between items-start">
+              <span className="text-sm font-medium text-secondary">{card.title}</span>
+              <div className={`p-1.5 rounded-md ${card.bgColor} ${card.color}`}>
+                <Icon size={18} />
               </div>
             </div>
             <div>
               {isLoading ? (
-                <div className="h-11 w-24 bg-surface-variant rounded animate-pulse"></div>
+                <div className="h-8 w-16 bg-surface-variant rounded animate-pulse mt-2"></div>
               ) : (
-                <div className="text-display-lg font-display-lg text-on-surface leading-none tracking-tight">
+                <div className="text-2xl font-bold text-on-surface tracking-tight mt-1">
                   {card.value !== null ? card.value : '0'}
                 </div>
               )}

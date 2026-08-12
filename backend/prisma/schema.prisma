@@ -25,6 +25,12 @@ enum CustomerStatus {
   INACTIVE
 }
 
+enum FollowUpStatus {
+  PENDING
+  COMPLETED
+  CANCELLED
+}
+
 enum StockMovementType {
   IN
   OUT
@@ -45,6 +51,7 @@ model User {
 
   challans       Challan[]
   stockMovements StockMovement[]
+  followUps      FollowUp[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -77,16 +84,23 @@ model Customer {
 }
 
 model FollowUp {
-  id         String    @id @default(uuid())
-  customerId String
-  note       String
-  followUpAt DateTime?
+  id           String         @id @default(uuid())
+  customerId   String
+  assignedToId String?
+  note         String
+  followUpAt   DateTime?
+  status       FollowUpStatus @default(PENDING)
 
   customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  assignee User?    @relation(fields: [assignedToId], references: [id], onDelete: SetNull)
 
   createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([customerId])
+  @@index([assignedToId])
+  @@index([status])
+  @@index([followUpAt])
 }
 
 model Product {

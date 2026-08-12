@@ -33,17 +33,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
   });
 
   return (
-    <div className={`flex flex-col h-full bg-[#0F172A] text-slate-300 transition-all duration-300 flex-shrink-0 ${isCollapsed && !isMobile ? 'w-20' : 'w-64'}`}>
-      <div className={`flex items-center h-16 px-6 border-b border-slate-800 ${isCollapsed && !isMobile ? 'justify-center px-0' : 'justify-between'}`}>
+    <div className={`flex flex-col h-full bg-surface-container-lowest border-r border-outline-variant transition-all duration-300 flex-shrink-0 ${isCollapsed && !isMobile ? 'w-20' : 'w-64'}`}>
+      <div className={`flex items-center h-16 px-6 border-b border-outline-variant ${isCollapsed && !isMobile ? 'justify-center px-0' : 'justify-between'}`}>
         {(!isCollapsed || isMobile) && (
-          <span className="text-xl font-bold text-white tracking-wider truncate">MINI ERP</span>
+          <span className="text-xl font-bold text-on-surface tracking-wider truncate">MINI ERP</span>
         )}
         {isCollapsed && !isMobile && (
-          <span className="text-xl font-bold text-white tracking-wider">ME</span>
+          <span className="text-xl font-bold text-on-surface tracking-wider">ME</span>
         )}
         
         {isMobile && onClose && (
-          <button onClick={onClose} className="text-slate-400 hover:text-white" aria-label="Close menu">
+          <button onClick={onClose} className="text-secondary hover:text-on-surface" aria-label="Close menu">
             <X size={24} />
           </button>
         )}
@@ -60,12 +60,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 key={item.path}
                 to={item.path}
                 onClick={isMobile ? onClose : undefined}
-                className={`flex items-center gap-3 py-2.5 rounded-md transition-colors body-text font-medium relative group ${
-                  isCollapsed && !isMobile ? 'justify-center px-0' : 'px-3'
+                className={`flex items-center gap-3 py-2 px-3 mb-1 rounded-lg transition-colors text-sm font-medium relative group ${
+                  isCollapsed && !isMobile ? 'justify-center px-0' : ''
                 } ${
                   isActive 
-                    ? 'bg-[var(--color-primary)] text-white' 
-                    : 'hover:bg-slate-800 hover:text-white'
+                    ? 'bg-primary-container text-on-primary-container font-semibold' 
+                    : 'text-secondary hover:bg-surface-variant hover:text-on-surface'
                 }`}
                 title={isCollapsed && !isMobile ? item.label : undefined}
               >
@@ -79,13 +79,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </nav>
       </div>
       
-      <div className="p-4 border-t border-slate-800">
+      <div className="p-4 border-t border-outline-variant">
         <nav className="space-y-1">
           <NavLink
             to="/settings"
             onClick={isMobile ? onClose : undefined}
-            className={`flex items-center gap-3 py-2.5 rounded-md transition-colors hover:bg-slate-800 hover:text-white body-text font-medium ${
-              isCollapsed && !isMobile ? 'justify-center px-0' : 'px-3'
+            className={`flex items-center gap-3 py-2 px-3 rounded-lg transition-colors text-secondary hover:bg-surface-variant hover:text-on-surface text-sm font-medium ${
+              isCollapsed && !isMobile ? 'justify-center px-0' : ''
             }`}
             title={isCollapsed && !isMobile ? 'Settings' : undefined}
           >
@@ -95,8 +95,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
           
           <button
             onClick={handleLogout}
-            className={`w-full flex items-center gap-3 py-2.5 rounded-md transition-colors hover:bg-slate-800 body-text font-medium text-red-400 hover:text-red-300 ${
-              isCollapsed && !isMobile ? 'justify-center px-0' : 'px-3'
+            className={`w-full flex items-center gap-3 py-2 px-3 rounded-lg transition-colors text-sm font-medium text-error hover:bg-error-container hover:text-on-error-container ${
+              isCollapsed && !isMobile ? 'justify-center px-0' : ''
             }`}
             title={isCollapsed && !isMobile ? 'Logout' : undefined}
           >
@@ -109,7 +109,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div className="mt-4 flex justify-center">
             <button
               onClick={onToggleCollapse}
-              className="p-1.5 rounded-md bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition-colors"
+              className="p-1.5 rounded-md bg-surface-variant text-secondary hover:text-on-surface transition-colors border border-outline-variant"
               aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
             >
               {isCollapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}

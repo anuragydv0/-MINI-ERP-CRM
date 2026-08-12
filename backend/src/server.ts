@@ -11,6 +11,7 @@ import { ROLES } from "./types/roles.js";
 import { authorize } from "./middleware/role.middleware.js";
 
 import customerRoutes from "./routes/customer.routes.js";
+import userRoutes from "./routes/user.routes.js";
 
 import followupRoutes from "./routes/followup.routes.js";
 import productRoutes from "./routes/product.routes.js";
@@ -53,9 +54,10 @@ app.use(morgan("dev"));
 app.use("/api/auth", authRoutes);
 
 app.use("/api/customers", customerRoutes);
-app.use("/api/customers", followupRoutes);
+app.use("/api", followupRoutes); // Mount at /api so it handles both /api/followups and /api/customers/:id/follow-ups
 app.use("/api/products", productRoutes);
 app.use("/api/challans", challanRoutes);
+app.use("/api/users", userRoutes);
 app.use("/api/auth", authRoutes);
 app.get(
   "/api/protected-test",

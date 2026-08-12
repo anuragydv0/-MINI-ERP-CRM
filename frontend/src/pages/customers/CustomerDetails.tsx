@@ -7,6 +7,7 @@ import { ROUTES } from '../../utils/constants';
 import { useCustomer } from '../../hooks/useCustomer';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
 import { Can } from '../../components/auth/Can';
+import { CustomerFollowUps } from '../../components/followups/CustomerFollowUps';
 
 export const CustomerDetails: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -211,6 +212,8 @@ export const CustomerDetails: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {id && <CustomerFollowUps customerId={id} />}
 
       <ConfirmDialog 
         isOpen={isDeleteDialogOpen}

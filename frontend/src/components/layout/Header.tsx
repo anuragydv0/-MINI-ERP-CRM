@@ -48,7 +48,7 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick, title }) => {
   };
 
   return (
-    <header className="h-16 bg-white border-b border-[var(--color-border)] flex items-center justify-between px-4 sm:px-6 z-10 sticky top-0">
+    <header className="h-14 bg-surface-container-lowest border-b border-outline-variant flex items-center justify-between px-4 sm:px-6 z-10 sticky top-0 shadow-sm">
       <div className="flex items-center gap-4 min-w-0">
         <button 
           onClick={onMenuClick}
@@ -79,7 +79,7 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick, title }) => {
         </button>
         
         {/* User Dropdown */}
-        <div className="relative border-l border-[var(--color-border)] pl-2 sm:pl-4" ref={dropdownRef}>
+        <div className="relative border-l border-outline-variant pl-2 sm:pl-4" ref={dropdownRef}>
           <button 
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
             className="flex items-center gap-2 hover:bg-[var(--color-background)] p-1.5 rounded-lg transition-colors"
@@ -94,7 +94,7 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick, title }) => {
             </div>
             
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-[var(--color-primary)] border border-blue-200 flex-shrink-0">
+              <div className="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container border border-outline-variant flex-shrink-0">
                 <span className="font-bold text-sm">
                   {(user?.name || user?.email || 'U').charAt(0).toUpperCase()}
                 </span>

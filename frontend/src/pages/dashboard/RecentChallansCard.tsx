@@ -13,12 +13,12 @@ interface RecentChallansCardProps {
 const getStatusBadge = (status: string) => {
   switch (status) {
     case 'CONFIRMED':
-      return <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-success-bg text-success border border-success/20 uppercase tracking-wider">CONFIRMED</span>;
+      return <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-success-bg text-success border border-success/20">Confirmed</span>;
     case 'CANCELLED':
-      return <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-error-container text-on-error-container border border-error/20 uppercase tracking-wider">CANCELLED</span>;
+      return <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-error-container text-on-error-container border border-error/20">Cancelled</span>;
     case 'DRAFT':
     default:
-      return <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-surface-variant text-on-surface-variant border border-outline-variant uppercase tracking-wider">DRAFT</span>;
+      return <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-surface-variant text-on-surface-variant border border-outline-variant">Draft</span>;
   }
 };
 
@@ -65,31 +65,33 @@ export const RecentChallansCard: React.FC<RecentChallansCardProps> = ({ challans
         ) : (
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-outline-variant bg-surface-container-low/50">
-                <th className="px-5 py-3 text-label-md font-label-md text-secondary font-medium">Challan</th>
-                <th className="px-5 py-3 text-label-md font-label-md text-secondary font-medium hidden sm:table-cell">Date</th>
-                <th className="px-5 py-3 text-label-md font-label-md text-secondary font-medium">Items</th>
-                <th className="px-5 py-3 text-label-md font-label-md text-secondary font-medium text-right">Status</th>
+              <tr className="border-b border-outline-variant bg-surface-variant/30">
+                <th className="px-5 py-2.5 text-xs font-semibold text-secondary uppercase tracking-wider">Challan</th>
+                <th className="px-5 py-2.5 text-xs font-semibold text-secondary uppercase tracking-wider hidden sm:table-cell">Date</th>
+                <th className="px-5 py-2.5 text-xs font-semibold text-secondary uppercase tracking-wider text-center">Items</th>
+                <th className="px-5 py-2.5 text-xs font-semibold text-secondary uppercase tracking-wider text-right">Status</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-outline-variant/50 bg-surface-container-lowest">
               {challans.map((challan) => (
-                <tr key={challan.id} className="hover:bg-surface-container-low/30 transition-colors group">
-                  <td className="px-5 py-4 whitespace-nowrap">
-                    <div className="text-body-md font-body-md font-medium text-on-surface">{challan.challanNumber}</div>
-                    <div className="text-body-sm font-body-sm text-secondary sm:hidden mt-0.5">
+                <tr key={challan.id} className="hover:bg-surface-variant/20 transition-colors group">
+                  <td className="px-5 py-3 whitespace-nowrap">
+                    <div className="text-sm font-medium text-on-surface">{challan.challanNumber}</div>
+                    <div className="text-xs text-secondary sm:hidden mt-0.5">
                       {new Date(challan.createdAt).toLocaleDateString()}
                     </div>
                   </td>
-                  <td className="px-5 py-4 whitespace-nowrap hidden sm:table-cell">
-                    <div className="text-body-md font-body-md text-secondary">
+                  <td className="px-5 py-3 whitespace-nowrap hidden sm:table-cell">
+                    <div className="text-sm text-secondary">
                       {new Date(challan.createdAt).toLocaleDateString()}
                     </div>
                   </td>
-                  <td className="px-5 py-4 whitespace-nowrap">
-                    <div className="text-body-md font-body-md text-secondary">{challan.totalQuantity} units</div>
+                  <td className="px-5 py-3 whitespace-nowrap text-center">
+                    <div className="text-sm text-secondary">
+                      {challan.totalQuantity} {challan.totalQuantity === 1 ? 'unit' : 'units'}
+                    </div>
                   </td>
-                  <td className="px-5 py-4 whitespace-nowrap text-right">
+                  <td className="px-5 py-3 whitespace-nowrap text-right">
                     {getStatusBadge(challan.status)}
                   </td>
                 </tr>
