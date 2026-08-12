@@ -262,61 +262,110 @@ export const confirmChallan = async (
   }
 
   // ----------------------------------------
-  // Deduct stock
+  // Atomically: re-verify stock, deduct stock,
+  // create StockMovements, confirm challan.
+  // If any step fails the entire transaction
+  // rolls back — no partial deductions.
   // ----------------------------------------
 
-  for (const item of challan.items) {
-    const product = await prisma.product.findUnique({
-      where: {
-        id: item.productId,
-      },
-    });
+  type TxError =
+    | { code: "PRODUCT_NOT_FOUND"; productId: string }
+    | { code: "INSUFFICIENT_STOCK"; productName: string; availableStock: number; requestedQuantity: number };
 
-    if (!product) {
+  let confirmedChallan: Awaited<ReturnType<typeof prisma.challan.update>>;
+
+  try {
+    confirmedChallan = await prisma.$transaction(async (tx) => {
+      // Re-verify stock inside the transaction
+      // (race-condition safety: another request may have
+      // consumed stock between the pre-flight check above
+      // and this transaction start)
+      for (const item of challan.items) {
+        const product = await tx.product.findUnique({
+          where: { id: item.productId },
+        });
+
+        if (!product) {
+          const err: TxError = {
+            code: "PRODUCT_NOT_FOUND",
+            productId: item.productId,
+          };
+          throw err;
+        }
+
+        if (product.currentStock < item.quantity) {
+          const err: TxError = {
+            code: "INSUFFICIENT_STOCK",
+            productName: product.name,
+            availableStock: product.currentStock,
+            requestedQuantity: item.quantity,
+          };
+          throw err;
+        }
+      }
+
+      // Deduct stock and create movements
+      for (const item of challan.items) {
+        const product = await tx.product.findUnique({
+          where: { id: item.productId },
+        });
+
+        if (!product) {
+          const err: TxError = {
+            code: "PRODUCT_NOT_FOUND",
+            productId: item.productId,
+          };
+          throw err;
+        }
+
+        await tx.product.update({
+          where: { id: item.productId },
+          data: {
+            currentStock: product.currentStock - item.quantity,
+          },
+        });
+
+        await tx.stockMovement.create({
+          data: {
+            productId: item.productId,
+            quantity: item.quantity,
+            type: "OUT",
+            reason: `Challan ${challan.challanNumber}`,
+            createdBy: challan.createdBy,
+          },
+        });
+      }
+
+      // Confirm challan — only reached if all writes above succeed
+      return tx.challan.update({
+        where: { id: challanId },
+        data: { status: "CONFIRMED" },
+        include: {
+          customer: true,
+          items: true,
+        },
+      });
+    });
+  } catch (err: unknown) {
+    // Re-surface domain errors that were thrown inside the transaction
+    const e = err as TxError;
+    if (e?.code === "INSUFFICIENT_STOCK") {
       return {
-        type: "PRODUCT_NOT_FOUND" as const,
-        productId: item.productId,
+        type: "INSUFFICIENT_STOCK" as const,
+        productName: e.productName,
+        availableStock: e.availableStock,
+        requestedQuantity: e.requestedQuantity,
       };
     }
-
-    await prisma.product.update({
-      where: {
-        id: item.productId,
-      },
-      data: {
-        currentStock:
-          product.currentStock - item.quantity,
-      },
-    });
-
-    await prisma.stockMovement.create({
-      data: {
-        productId: item.productId,
-        quantity: item.quantity,
-        type: "OUT",
-        reason: `Challan ${challan.challanNumber}`,
-        createdBy: challan.createdBy,
-      },
-    });
+    if (e?.code === "PRODUCT_NOT_FOUND") {
+      return {
+        type: "PRODUCT_NOT_FOUND" as const,
+        productId: e.productId,
+      };
+    }
+    // Unexpected database or runtime error — re-throw to caller
+    throw err;
   }
-
-  // ----------------------------------------
-  // Confirm challan
-  // ----------------------------------------
-
-  const confirmedChallan =
-    await prisma.challan.update({
-      where: {
-        id: challanId,
-      },
-      data: {
-        status: "CONFIRMED",
-      },
-      include: {
-        customer: true,
-        items: true,
-      },
-    });
 
   return {
     type: "SUCCESS" as const,
