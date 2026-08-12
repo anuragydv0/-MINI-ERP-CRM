@@ -1,5 +1,4 @@
 import React from 'react';
-import { Card } from '../../components/common/Card';
 import type { ChallanSummary } from '../../types/challan';
 import { FileEdit, CheckCircle, XCircle } from 'lucide-react';
 
@@ -11,61 +10,60 @@ interface ChallanSummaryCardProps {
 
 export const ChallanSummaryCard: React.FC<ChallanSummaryCardProps> = ({ summary, isLoading, error }) => {
   return (
-    <Card className="border-0 shadow-sm ring-1 ring-[var(--color-border)] flex flex-col h-full">
-      <div className="p-6 border-b border-[var(--color-border)]">
-        <h2 className="text-lg font-semibold text-[var(--color-text-main)]">Challan Overview</h2>
-        <p className="text-sm text-[var(--color-text-muted)] mt-1">Status breakdown of all sales challans</p>
+    <div className="bg-surface-container-lowest border border-outline-variant rounded-xl flex flex-col h-full shadow-sm w-full">
+      <div className="p-5 border-b border-outline-variant bg-surface-container-lowest">
+        <h2 className="text-title-lg font-title-lg font-bold text-on-surface">Challan Overview</h2>
       </div>
       
-      <div className="p-6 flex-1 flex flex-col justify-center">
+      <div className="p-5 flex-1 flex flex-col justify-center">
         {isLoading ? (
-          <div className="space-y-4">
+          <div className="space-y-3">
             {[1, 2, 3].map(i => (
-              <div key={i} className="flex justify-between items-center p-3 rounded-lg bg-slate-50 animate-pulse">
+              <div key={i} className="flex justify-between items-center p-3 rounded-lg border border-outline-variant/30 animate-pulse">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-slate-200"></div>
-                  <div className="h-4 w-20 bg-slate-200 rounded"></div>
+                  <div className="w-5 h-5 rounded bg-surface-variant"></div>
+                  <div className="h-4 w-20 bg-surface-variant rounded"></div>
                 </div>
-                <div className="h-6 w-10 bg-slate-200 rounded"></div>
+                <div className="h-5 w-8 bg-surface-variant rounded"></div>
               </div>
             ))}
           </div>
         ) : error ? (
-          <div className="text-center p-4 text-[var(--color-danger)] bg-red-50 rounded-lg">
+          <div className="text-center p-4 text-error bg-error-container rounded-lg font-body-md text-body-md">
             {error}
           </div>
         ) : !summary ? (
-          <div className="text-center p-4 text-[var(--color-text-muted)]">
+          <div className="text-center p-4 text-secondary font-body-md text-body-md">
             No data available.
           </div>
         ) : (
-          <div className="space-y-4">
-            <div className="flex justify-between items-center p-4 rounded-lg bg-slate-50 border border-slate-100">
-              <div className="flex items-center gap-3 text-slate-700">
-                <FileEdit size={20} className="text-slate-500" />
-                <span className="font-medium">Draft</span>
+          <div className="space-y-3">
+            <div className="flex justify-between items-center p-3 rounded-lg border border-outline-variant hover:bg-surface-container-low/50 transition-colors">
+              <div className="flex items-center gap-3 text-secondary">
+                <FileEdit size={18} className="text-secondary" />
+                <span className="font-label-md text-label-md">Draft</span>
               </div>
-              <span className="text-xl font-bold text-slate-700">{summary.draft}</span>
+              <span className="text-title-lg font-title-lg font-bold text-on-surface">{summary.draft}</span>
             </div>
             
-            <div className="flex justify-between items-center p-4 rounded-lg bg-blue-50 border border-blue-100">
-              <div className="flex items-center gap-3 text-blue-700">
-                <CheckCircle size={20} className="text-blue-600" />
-                <span className="font-medium">Confirmed</span>
+            <div className="flex justify-between items-center p-3 rounded-lg border border-success/30 bg-success-bg/30 hover:bg-success-bg/50 transition-colors">
+              <div className="flex items-center gap-3 text-success">
+                <CheckCircle size={18} className="text-success" />
+                <span className="font-label-md text-label-md text-on-surface">Confirmed</span>
               </div>
-              <span className="text-xl font-bold text-blue-700">{summary.confirmed}</span>
+              <span className="text-title-lg font-title-lg font-bold text-success">{summary.confirmed}</span>
             </div>
             
-            <div className="flex justify-between items-center p-4 rounded-lg bg-red-50 border border-red-100">
-              <div className="flex items-center gap-3 text-red-700">
-                <XCircle size={20} className="text-red-600" />
-                <span className="font-medium">Cancelled</span>
+            <div className="flex justify-between items-center p-3 rounded-lg border border-error/30 bg-error-container/30 hover:bg-error-container/50 transition-colors">
+              <div className="flex items-center gap-3 text-error">
+                <XCircle size={18} className="text-error" />
+                <span className="font-label-md text-label-md text-on-surface">Cancelled</span>
               </div>
-              <span className="text-xl font-bold text-red-700">{summary.cancelled}</span>
+              <span className="text-title-lg font-title-lg font-bold text-error">{summary.cancelled}</span>
             </div>
           </div>
         )}
       </div>
-    </Card>
+    </div>
   );
 };

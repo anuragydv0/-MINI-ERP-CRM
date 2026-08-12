@@ -1,13 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { PageHeader } from '../../components/layout/PageHeader';
-import { Card } from '../../components/common/Card';
 import { Button } from '../../components/common/Button';
-import { Edit2, Trash2, Tag, Layers, Home, IndianRupee, Box } from 'lucide-react';
+import { Edit2, Trash2, Tag, Layers, Home, IndianRupee, Box, ArrowLeft, AlertCircle, Package } from 'lucide-react';
 import { ROUTES } from '../../utils/constants';
 import { useProduct } from '../../hooks/useProduct';
-import { ErrorState } from '../../components/common/ErrorState';
-import { Badge } from '../../components/common/Badge';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
 import type { Product } from '../../types/product';
 import { Can } from '../../components/auth/Can';
@@ -36,39 +33,43 @@ export const ProductDetails: React.FC = () => {
     } finally {
       setIsDeleting(false);
       setIsDeleteDialogOpen(false);
-      // Let the hook surface the error (could add toast here later)
     }
   };
 
-  const getStockStatus = (prod: Product) => {
+  const getStockBadge = (prod: Product) => {
     if (prod.currentStock === 0) {
-      return <Badge variant="danger">Out of Stock</Badge>;
+      return <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FEF2F2] text-[#DC2626] uppercase tracking-wider">Out of Stock</span>;
     }
     if (prod.currentStock <= prod.minimumStock) {
-      return <Badge variant="warning">Low Stock</Badge>;
+      return <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FFFBEB] text-[#D97706] uppercase tracking-wider">Low Stock</span>;
     }
-    return <Badge variant="success">In Stock</Badge>;
+    return <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#ECFDF5] text-[#059669] uppercase tracking-wider">In Stock</span>;
   };
 
   if (isLoading && !product) {
     return (
-      <div className="p-8 space-y-6 max-w-4xl animate-pulse">
-        <div className="h-10 bg-slate-200 rounded w-1/3"></div>
-        <div className="h-64 bg-slate-100 rounded-xl w-full"></div>
+      <div className="p-8 space-y-6 w-full animate-pulse">
+        <div className="h-10 bg-surface-variant rounded w-1/3"></div>
+        <div className="h-64 bg-surface-variant/50 rounded-xl w-full border border-outline-variant/30"></div>
       </div>
     );
   }
 
   if (error || !product) {
     return (
-      <div className="p-8">
-        <ErrorState 
-          title="Product Not Found" 
-          message={error || "The requested product could not be found or you don't have permission to view it."}
-          onRetry={() => navigate(ROUTES.PRODUCTS)}
-        />
-        <div className="mt-4 flex justify-center">
-          <Button variant="secondary" onClick={() => navigate(ROUTES.PRODUCTS)}>Back to Products</Button>
+      <div className="p-8 w-full max-w-2xl mx-auto mt-12">
+        <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-8 text-center shadow-sm">
+          <div className="w-16 h-16 bg-error-container text-error rounded-full flex items-center justify-center mx-auto mb-4">
+            <AlertCircle size={32} />
+          </div>
+          <h2 className="text-display-sm font-display-sm text-on-surface font-bold mb-2">Product Not Found</h2>
+          <p className="text-body-lg font-body-lg text-secondary mb-8">
+            {error || "The requested product could not be found or you don't have permission to view it."}
+          </p>
+          <Button variant="secondary" onClick={() => navigate(ROUTES.PRODUCTS)} className="mx-auto flex items-center gap-2">
+            <ArrowLeft size={16} />
+            Back to Products
+          </Button>
         </div>
       </div>
     );
@@ -76,13 +77,23 @@ export const ProductDetails: React.FC = () => {
 
   return (
     <>
+      <div className="mb-4">
+        <button 
+          onClick={() => navigate(ROUTES.PRODUCTS)}
+          className="flex items-center gap-2 text-label-md font-label-md text-secondary hover:text-primary transition-colors"
+        >
+          <ArrowLeft size={16} />
+          Back to Products
+        </button>
+      </div>
+
       <PageHeader 
         title={product.name} 
         description={`SKU: ${product.sku}`} 
       >
         <div className="flex items-center gap-3">
           <Can permission="INVENTORY_VIEW">
-            <Button variant="secondary" onClick={() => navigate(`${ROUTES.INVENTORY}/movements/${id}`)} className="flex items-center gap-2">
+            <Button variant="primary" onClick={() => navigate(`${ROUTES.INVENTORY}/movements/${id}`)} className="flex items-center gap-2">
               <Box size={16} />
               <span>Manage Stock</span>
             </Button>
@@ -94,7 +105,7 @@ export const ProductDetails: React.FC = () => {
             </Button>
           </Can>
           <Can permission="PRODUCTS_DELETE">
-            <Button variant="danger" onClick={() => setIsDeleteDialogOpen(true)} className="flex items-center gap-2">
+            <Button variant="secondary" onClick={() => setIsDeleteDialogOpen(true)} className="flex items-center gap-2 text-error border-error/50 hover:bg-error-container/50">
               <Trash2 size={16} />
               <span>Delete</span>
             </Button>
@@ -102,83 +113,101 @@ export const ProductDetails: React.FC = () => {
         </div>
       </PageHeader>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <Card className="lg:col-span-2 border-0 shadow-sm ring-1 ring-[var(--color-border)] p-6">
-          <h2 className="text-lg font-semibold text-[var(--color-text-main)] mb-6 border-b pb-2">Product Information</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-4">
-            <div className="flex items-start gap-3">
-              <Tag className="text-slate-400 mt-0.5" size={18} />
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-unit-lg items-start">
+        <div className="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+          <div className="p-5 border-b border-outline-variant bg-surface-container-lowest">
+            <h2 className="text-title-lg font-title-lg font-bold text-on-surface">Product Specifications</h2>
+          </div>
+          <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-6">
+            <div className="flex items-start gap-4">
+              <div className="w-10 h-10 rounded-full bg-primary-container/10 flex items-center justify-center text-primary flex-shrink-0">
+                <Tag size={20} />
+              </div>
               <div>
-                <p className="text-xs text-[var(--color-text-muted)] uppercase tracking-wider font-semibold">SKU</p>
-                <p className="text-sm text-[var(--color-text-main)] font-medium mt-1">{product.sku}</p>
+                <p className="text-label-md font-label-md text-secondary uppercase tracking-wider mb-1">SKU</p>
+                <p className="text-body-lg font-body-lg font-mono text-on-surface font-medium">{product.sku}</p>
               </div>
             </div>
             
-            <div className="flex items-start gap-3">
-              <Layers className="text-slate-400 mt-0.5" size={18} />
+            <div className="flex items-start gap-4">
+              <div className="w-10 h-10 rounded-full bg-primary-container/10 flex items-center justify-center text-primary flex-shrink-0">
+                <Layers size={20} />
+              </div>
               <div>
-                <p className="text-xs text-[var(--color-text-muted)] uppercase tracking-wider font-semibold">Category</p>
-                <p className="text-sm text-[var(--color-text-main)] font-medium mt-1">{product.category}</p>
+                <p className="text-label-md font-label-md text-secondary uppercase tracking-wider mb-1">Category</p>
+                <p className="text-body-lg font-body-lg text-on-surface font-medium">{product.category}</p>
               </div>
             </div>
 
-            <div className="flex items-start gap-3">
-              <IndianRupee className="text-slate-400 mt-0.5" size={18} />
+            <div className="flex items-start gap-4">
+              <div className="w-10 h-10 rounded-full bg-primary-container/10 flex items-center justify-center text-primary flex-shrink-0">
+                <IndianRupee size={20} />
+              </div>
               <div>
-                <p className="text-xs text-[var(--color-text-muted)] uppercase tracking-wider font-semibold">Unit Price</p>
-                <p className="text-lg text-[var(--color-text-main)] font-bold mt-1">₹{Number(product.unitPrice).toLocaleString()}</p>
+                <p className="text-label-md font-label-md text-secondary uppercase tracking-wider mb-1">Unit Price</p>
+                <p className="text-headline-sm font-headline-sm font-bold text-on-surface mt-1">₹{Number(product.unitPrice).toLocaleString()}</p>
               </div>
             </div>
             
-            <div className="flex items-start gap-3">
-              <Home className="text-slate-400 mt-0.5" size={18} />
+            <div className="flex items-start gap-4">
+              <div className="w-10 h-10 rounded-full bg-primary-container/10 flex items-center justify-center text-primary flex-shrink-0">
+                <Home size={20} />
+              </div>
               <div>
-                <p className="text-xs text-[var(--color-text-muted)] uppercase tracking-wider font-semibold">Warehouse</p>
-                <p className="text-sm text-[var(--color-text-main)] font-medium mt-1">{product.warehouse}</p>
+                <p className="text-label-md font-label-md text-secondary uppercase tracking-wider mb-1">Warehouse</p>
+                <p className="text-body-lg font-body-lg text-on-surface font-medium">{product.warehouse}</p>
               </div>
             </div>
           </div>
-        </Card>
+        </div>
 
-        <div className="space-y-6">
-          <Card className="border-0 shadow-sm ring-1 ring-[var(--color-border)] p-6">
-            <h2 className="text-lg font-semibold text-[var(--color-text-main)] mb-6 border-b pb-2">Inventory Status</h2>
-            <div className="space-y-4">
+        <div className="lg:col-span-4 flex flex-col gap-unit-lg w-full">
+          <div className="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+            <div className="p-5 border-b border-outline-variant bg-surface-container-lowest flex justify-between items-center">
+              <h2 className="text-title-lg font-title-lg font-bold text-on-surface">Inventory Status</h2>
+              <Package size={24} className="text-secondary" />
+            </div>
+            <div className="p-6 space-y-6">
               <div>
-                <p className="text-xs text-[var(--color-text-muted)] uppercase tracking-wider font-semibold mb-2">Status</p>
-                {getStockStatus(product)}
+                <p className="text-label-md font-label-md text-secondary uppercase tracking-wider mb-3">Status</p>
+                {getStockBadge(product)}
               </div>
               
-              <div className="flex justify-between items-center p-3 bg-slate-50 rounded-lg border border-[var(--color-border)]">
+              <div className="bg-surface-container-low p-4 rounded-lg flex justify-between items-center border border-outline-variant/50">
                 <div className="flex items-center gap-2">
-                  <Box className="text-slate-500" size={16} />
-                  <span className="text-sm font-medium text-slate-700">Current Stock</span>
+                  <div className={`w-2 h-2 rounded-full ${product.currentStock === 0 ? 'bg-error' : product.currentStock <= product.minimumStock ? 'bg-warning' : 'bg-primary'}`}></div>
+                  <span className="text-body-md font-body-md font-medium text-on-surface">Current Stock</span>
                 </div>
-                <span className={`text-lg font-bold ${product.currentStock === 0 ? 'text-red-600' : product.currentStock <= product.minimumStock ? 'text-amber-600' : 'text-slate-800'}`}>
+                <span className={`text-display-sm font-display-sm font-bold ${product.currentStock === 0 ? 'text-error' : product.currentStock <= product.minimumStock ? 'text-warning' : 'text-on-surface'}`}>
                   {product.currentStock}
                 </span>
               </div>
               
-              <div className="flex justify-between items-center p-3 bg-slate-50 rounded-lg border border-[var(--color-border)]">
-                <span className="text-sm text-slate-600">Minimum Stock Threshold</span>
-                <span className="text-sm font-medium text-slate-800">{product.minimumStock}</span>
+              <div className="flex justify-between items-center px-2 py-1">
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 rounded-full bg-secondary"></div>
+                  <span className="text-body-sm font-body-sm text-secondary">Minimum Threshold</span>
+                </div>
+                <span className="text-body-md font-body-md font-mono">{product.minimumStock}</span>
               </div>
             </div>
-          </Card>
+          </div>
           
-          <Card className="border-0 shadow-sm ring-1 ring-[var(--color-border)] p-6">
-            <h2 className="text-lg font-semibold text-[var(--color-text-main)] mb-4 border-b pb-2">Record Info</h2>
-            <div className="space-y-3">
-              <div className="flex justify-between">
-                <span className="text-xs text-[var(--color-text-muted)]">Created At</span>
-                <span className="text-xs text-[var(--color-text-main)]">{new Date(product.createdAt).toLocaleString()}</span>
+          <div className="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+            <div className="p-5 border-b border-outline-variant bg-surface-container-lowest">
+              <h2 className="text-title-lg font-title-lg font-bold text-on-surface">System Record</h2>
+            </div>
+            <div className="p-6 space-y-4">
+              <div className="flex justify-between items-center">
+                <span className="text-label-md font-label-md text-secondary">Created At</span>
+                <span className="text-body-sm font-body-sm text-on-surface font-mono">{new Date(product.createdAt).toLocaleString()}</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-xs text-[var(--color-text-muted)]">Last Updated</span>
-                <span className="text-xs text-[var(--color-text-main)]">{new Date(product.updatedAt).toLocaleString()}</span>
+              <div className="flex justify-between items-center">
+                <span className="text-label-md font-label-md text-secondary">Last Updated</span>
+                <span className="text-body-sm font-body-sm text-on-surface font-mono">{new Date(product.updatedAt).toLocaleString()}</span>
               </div>
             </div>
-          </Card>
+          </div>
         </div>
       </div>
 

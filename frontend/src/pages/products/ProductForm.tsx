@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { PageHeader } from '../../components/layout/PageHeader';
-import { Card } from '../../components/common/Card';
 import { Button } from '../../components/common/Button';
 import { Input } from '../../components/common/Input';
 import { ROUTES } from '../../utils/constants';
 import { useProduct } from '../../hooks/useProduct';
 import type { CreateProductInput } from '../../types/product';
-import { CheckCircle } from 'lucide-react';
+import { CheckCircle, ArrowLeft } from 'lucide-react';
 
 export const ProductForm: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -89,14 +88,24 @@ export const ProductForm: React.FC = () => {
   if (isLoading && isEditMode && !product) {
     return (
       <div className="p-8 space-y-6 max-w-4xl animate-pulse">
-        <div className="h-10 bg-slate-200 rounded w-1/3"></div>
-        <div className="h-96 bg-slate-100 rounded-xl w-full"></div>
+        <div className="h-10 bg-surface-variant rounded w-1/3"></div>
+        <div className="h-96 bg-surface-variant/50 rounded-xl w-full border border-outline-variant/30"></div>
       </div>
     );
   }
 
   return (
     <>
+      <div className="mb-4">
+        <button 
+          onClick={() => navigate(isEditMode ? `${ROUTES.PRODUCTS}/${id}` : ROUTES.PRODUCTS)}
+          className="flex items-center gap-2 text-label-md font-label-md text-secondary hover:text-primary transition-colors"
+        >
+          <ArrowLeft size={16} />
+          Back to {isEditMode ? 'Product Details' : 'Products'}
+        </button>
+      </div>
+
       <PageHeader 
         title={isEditMode ? "Edit Product" : "New Product"} 
         description={isEditMode ? "Update existing product specifications" : "Add a new product to the catalog"} 
@@ -104,25 +113,25 @@ export const ProductForm: React.FC = () => {
 
       <div className="max-w-4xl">
         {successMessage && (
-          <div className="mb-6 p-4 bg-green-50 text-green-700 border border-green-200 rounded-lg flex items-center gap-3">
-            <CheckCircle size={20} className="text-green-600" />
-            <span className="font-medium">{successMessage}</span>
+          <div className="mb-6 p-4 bg-[#ECFDF5] text-[#059669] border border-[#059669]/20 rounded-lg flex items-center gap-3">
+            <CheckCircle size={20} className="text-[#059669]" />
+            <span className="font-medium font-body-md text-body-md">{successMessage}</span>
           </div>
         )}
 
         {error && !validationErrors && (
-          <div className="mb-6 p-4 bg-red-50 text-red-700 border border-red-200 rounded-lg">
+          <div className="mb-6 p-4 bg-error-container text-on-error-container border border-error-container rounded-lg">
             {error}
           </div>
         )}
 
-        <Card className="border-0 shadow-sm ring-1 ring-[var(--color-border)] p-6 md:p-8">
+        <div className="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-6 md:p-8">
           <form onSubmit={handleSubmit} className="space-y-8">
             
             {/* Essential Info */}
             <div>
-              <h3 className="text-sm font-semibold text-[var(--color-text-main)] border-b pb-2 mb-4">Product Details</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <h3 className="text-title-md font-title-md font-bold text-on-surface border-b border-outline-variant pb-2 mb-6">Product Details</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-8">
                 <div className="md:col-span-2">
                   <Input
                     label="Product Name"
@@ -177,8 +186,8 @@ export const ProductForm: React.FC = () => {
 
             {/* Inventory thresholds */}
             <div>
-              <h3 className="text-sm font-semibold text-[var(--color-text-main)] border-b pb-2 mb-4">Inventory Initial State</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <h3 className="text-title-md font-title-md font-bold text-on-surface border-b border-outline-variant pb-2 mb-6">Inventory Initial State</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-8">
                 <Input
                   label="Current Stock"
                   name="currentStock"
@@ -202,7 +211,7 @@ export const ProductForm: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex justify-end gap-3 pt-4 border-t border-[var(--color-border)]">
+            <div className="flex justify-end gap-3 pt-6 border-t border-outline-variant">
               <Button 
                 type="button" 
                 variant="secondary" 
@@ -211,12 +220,12 @@ export const ProductForm: React.FC = () => {
               >
                 Cancel
               </Button>
-              <Button type="submit" disabled={isLoading}>
+              <Button type="submit" variant="primary" disabled={isLoading}>
                 {isLoading ? 'Saving...' : isEditMode ? 'Update Product' : 'Create Product'}
               </Button>
             </div>
           </form>
-        </Card>
+        </div>
       </div>
     </>
   );

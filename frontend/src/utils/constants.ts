@@ -16,4 +16,5 @@ export const ROUTES = {
   PRODUCTS: "/products",
   INVENTORY: "/inventory",
   CHALLANS: "/challans",
+  PROFILE: "/profile",
 };

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Profile - MINI ERP</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#eae6f4",
+                        "secondary": "#505f76",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#e4e1ee",
+                        "tertiary": "#7e3000",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "surface-container": "#f0ecf9",
+                        "surface-variant": "#e4e1ee",
+                        "on-tertiary-fixed": "#351000",
+                        "tertiary-container": "#a44100",
+                        "surface-dim": "#dcd8e5",
+                        "background": "#fcf8ff",
+                        "on-secondary-container": "#54647a",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "inverse-surface": "#302f39",
+                        "on-surface-variant": "#464555",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#1b1b24",
+                        "inverse-primary": "#c3c0ff",
+                        "inverse-on-surface": "#f3effc",
+                        "on-background": "#1b1b24",
+                        "outline": "#777587",
+                        "on-secondary-fixed": "#0b1c30",
+                        "surface-tint": "#4d44e3",
+                        "surface": "#fcf8ff",
+                        "primary-fixed": "#e2dfff",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "on-primary-container": "#dad7ff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#ffd2be",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#c7c4d8",
+                        "tertiary-fixed": "#ffdbcc",
+                        "primary": "#3525cd",
+                        "secondary-fixed": "#d3e4fe",
+                        "secondary-container": "#d0e1fb",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-bright": "#fcf8ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f5f2ff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "primary-container": "#4f46e5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit-lg": "24px",
+                        "unit-md": "16px",
+                        "gutter": "16px",
+                        "page-margin": "24px",
+                        "header-height": "64px",
+                        "sidebar-width": "240px",
+                        "unit-xs": "4px",
+                        "unit-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "mono-sm": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "title-lg": ["18px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "mono-sm": ["12px", { "lineHeight": "16px", "fontWeight": "450" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        [data-weight="fill"] .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fcf8ff; /* background */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c7c4d8; /* outline-variant */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #777587; /* outline */
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased h-full flex overflow-hidden">
+<!-- SideNavBar (JSON Component) -->
+<nav class="bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant dark:border-outline fixed left-0 top-0 h-full w-[240px] z-30 hidden md:flex flex-col py-unit-lg px-unit-sm gap-unit-md">
+<!-- Header -->
+<div class="px-4 mb-6 flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary font-bold">
+                M
+            </div>
+<div>
+<div class="text-title-lg font-title-lg font-bold text-primary dark:text-inverse-primary leading-tight">MINI ERP</div>
+<div class="text-label-md font-label-md text-secondary">Enterprise Suite</div>
+</div>
+</div>
+<!-- CTA -->
+<div class="px-2 mb-4">
+<button class="w-full flex items-center justify-center gap-2 bg-primary-container text-on-primary py-2 rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Entry
+            </button>
+</div>
+<!-- Navigation Links -->
+<div class="flex flex-col gap-1 flex-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-surface-container-high rounded-full transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-surface-container-high rounded-full transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="text-label-md font-label-md">Customers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-surface-container-high rounded-full transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span class="text-label-md font-label-md">Products</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-surface-container-high rounded-full transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">warehouse</span>
+<span class="text-label-md font-label-md">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-surface-container-high rounded-full transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span class="text-label-md font-label-md">Challans</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-4 py-2 bg-secondary-container text-on-secondary-container rounded-full transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px]" data-weight="fill">settings</span>
+<span class="text-label-md font-label-md font-bold">Settings</span>
+</a>
+</div>
+</nav>
+<!-- Main Layout Wrapper -->
+<div class="flex-1 flex flex-col md:ml-[240px] h-full w-full">
+<!-- TopNavBar (JSON Component) -->
+<header class="bg-surface dark:bg-on-surface border-b border-outline-variant dark:border-outline docked full-width top-0 h-header-height flex justify-between items-center w-full h-16 px-page-margin sticky top-0 z-20">
+<!-- Mobile Menu Toggle (Visible only on mobile) -->
+<button class="md:hidden text-secondary p-2 -ml-2 rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="flex items-center gap-4 flex-1">
+<!-- Search Bar -->
+<div class="hidden sm:flex items-center max-w-md w-full bg-surface-container-low border border-outline-variant rounded-full px-4 py-1.5 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+<span class="material-symbols-outlined text-secondary text-[20px]">search</span>
+<input class="w-full bg-transparent border-none text-body-sm font-body-sm focus:ring-0 text-on-surface placeholder:text-outline ml-2" placeholder="Search..." type="text"/>
+</div>
+</div>
+<!-- Actions & Profile -->
+<div class="flex items-center gap-4">
+<button class="text-secondary hover:text-primary transition-colors scale-95 active:scale-90 relative p-2 rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-secondary hover:text-primary transition-colors scale-95 active:scale-90 p-2 rounded-full hover:bg-surface-container-low hidden sm:block">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-6 w-px bg-outline-variant mx-2 hidden sm:block"></div>
+<div class="flex items-center gap-3 cursor-pointer group">
+<div class="text-right hidden sm:block">
+<div class="text-label-md font-label-md font-medium text-on-surface">Alex Morgan</div>
+<div class="text-[10px] text-secondary">Admin Role</div>
+</div>
+<img alt="User Avatar" class="w-8 h-8 rounded-full border border-outline-variant group-hover:border-primary transition-colors object-cover" data-alt="A professional headshot of a business executive in a modern bright office setting. The lighting is soft and corporate, conveying reliability and approachability. The background is slightly blurred showing subtle office elements." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC46cbBc8qKzxql1yaykqsuEq0KFcKKNdLeY8nRBzAGoZ1SZdg-gEbxRO9zUIblZfvDf51-1beNFe-R9uYeQr0-HdPHbJwN-Hei5AwoSE2x-_psyJBOhMs3p06_m3KeEFrVPavFUsf4d7LOA0BfIPeXwNF9jsgfPgz4UJiJAXJB_vsUSTG4hYZEw3M7Xl9hvwlRrApZOxJh1th2m5-0e_SqSFdwmljWFcpJypzbM4CTshx34S8LcU2b"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto p-4 md:p-page-margin bg-background">
+<div class="max-w-[1200px] mx-auto">
+<!-- Page Header -->
+<div class="mb-8">
+<h1 class="text-headline-sm font-headline-sm text-on-surface mb-2">Account Settings</h1>
+<p class="text-body-md font-body-md text-secondary">Manage your personal information, security preferences, and view your permissions.</p>
+</div>
+<!-- Settings Layout: Grid (Sidebar + Content) -->
+<div class="flex flex-col lg:flex-row gap-unit-lg items-start">
+<!-- Inner Settings Sidebar -->
+<aside class="w-full lg:w-[240px] flex-shrink-0 lg:sticky lg:top-24">
+<nav class="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 hide-scrollbar">
+<button class="flex items-center gap-3 px-4 py-2.5 bg-surface-container-high text-on-surface rounded-lg text-left whitespace-nowrap lg:whitespace-normal font-label-md text-label-md font-medium">
+<span class="material-symbols-outlined text-[18px]" data-weight="fill">person</span>
+                                General Profile
+                            </button>
+<button class="flex items-center gap-3 px-4 py-2.5 text-secondary hover:bg-surface-container-low hover:text-on-surface rounded-lg text-left whitespace-nowrap lg:whitespace-normal font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+                                Security &amp; Password
+                            </button>
+<button class="flex items-center gap-3 px-4 py-2.5 text-secondary hover:bg-surface-container-low hover:text-on-surface rounded-lg text-left whitespace-nowrap lg:whitespace-normal font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[18px]">notifications_active</span>
+                                Notifications
+                            </button>
+<button class="flex items-center gap-3 px-4 py-2.5 text-secondary hover:bg-surface-container-low hover:text-on-surface rounded-lg text-left whitespace-nowrap lg:whitespace-normal font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+                                Roles &amp; Permissions
+                            </button>
+</nav>
+</aside>
+<!-- Content Panels -->
+<div class="flex-1 w-full space-y-unit-lg pb-12">
+<!-- Panel: General Profile -->
+<div class="bg-surface border border-outline-variant rounded-xl p-6 lg:p-8">
+<h2 class="text-title-lg font-title-lg text-on-surface mb-6 flex items-center gap-2 border-b border-surface-container-high pb-4">
+<span class="material-symbols-outlined text-primary">person</span>
+                                Personal Information
+                            </h2>
+<!-- Avatar Section -->
+<div class="flex items-center gap-6 mb-8">
+<div class="relative group cursor-pointer">
+<img class="w-24 h-24 rounded-full border border-outline-variant object-cover" data-alt="A close up professional headshot of an executive in a well lit modern office environment. Clear, crisp corporate photography style with a light bright aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_h2ai2EhSQbY0hQtEp3bwtUr-qvQ0ei5g8U9h3mRKCHZYaj4xrfwlNy-ozuoelWBbDh27MdrTyjKghjC3CPDeT0j7BUuKWQmOm2mTx9apNgduznm8_z4KLHX2-04y0O4NprYvM2IDGLKCJCahVPeJABl-FgBSk3PrebiqDyenlV2U1cA-jizxNSpR5oYqCvgEDqyY8uMFIpIB8MowL8cOj1wjcKg8Vg832mXkDlHXsbPqt_2qZJpx"/>
+<div class="absolute inset-0 bg-on-surface/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-surface">photo_camera</span>
+</div>
+</div>
+<div>
+<div class="flex gap-3 mb-2">
+<button class="px-4 py-1.5 bg-surface-container-low border border-outline-variant rounded text-label-md font-label-md hover:bg-surface-container-high transition-colors text-on-surface">Change Avatar</button>
+<button class="px-4 py-1.5 text-error rounded text-label-md font-label-md hover:bg-error-container transition-colors">Remove</button>
+</div>
+<p class="text-[11px] text-secondary">JPG, GIF or PNG. Max size of 800K</p>
+</div>
+</div>
+<!-- Form Grid -->
+<form class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
+<div class="space-y-1.5">
+<label class="text-label-md font-label-md text-on-surface block">First Name</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-body-sm font-body-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow text-on-surface" type="text" value="Alex"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-label-md font-label-md text-on-surface block">Last Name</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-body-sm font-body-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow text-on-surface" type="text" value="Morgan"/>
+</div>
+<div class="space-y-1.5 md:col-span-2">
+<label class="text-label-md font-label-md text-on-surface block">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-[18px]">mail</span>
+<input class="w-full bg-surface border border-outline-variant rounded-lg pl-9 pr-3 py-2 text-body-sm font-body-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow text-on-surface" type="email" value="alex.morgan@minierp.com"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-label-md font-label-md text-on-surface block">Phone Number</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-body-sm font-body-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow text-on-surface" type="tel" value="+1 (555) 123-4567"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-label-md font-label-md text-on-surface block">Timezone</label>
+<select class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 text-body-sm font-body-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow text-on-surface appearance-none">
+<option>(GMT-08:00) Pacific Time</option>
+<option>(GMT-05:00) Eastern Time</option>
+<option>(GMT+00:00) London</option>
+</select>
+</div>
+<div class="md:col-span-2 mt-4 flex justify-end">
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg text-label-md font-label-md font-medium hover:bg-primary/90 transition-colors" type="button">Save Changes</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</body></html>

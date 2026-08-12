@@ -1,5 +1,4 @@
 import React from 'react';
-import { Card } from '../../components/common/Card';
 import { Users, Package, AlertTriangle, FileText } from 'lucide-react';
 
 interface KpiCardsProps {
@@ -22,53 +21,55 @@ export const KpiCards: React.FC<KpiCardsProps> = ({
       title: 'Total Customers',
       value: totalCustomers,
       icon: Users,
-      color: 'text-blue-600',
-      bgColor: 'bg-blue-100',
+      color: 'text-primary',
+      bgColor: 'bg-primary-container/10',
     },
     {
       title: 'Total Products',
       value: totalProducts,
       icon: Package,
-      color: 'text-purple-600',
-      bgColor: 'bg-purple-100',
+      color: 'text-info',
+      bgColor: 'bg-info-bg',
     },
     {
       title: 'Low Stock Items',
       value: lowStockCount,
       icon: AlertTriangle,
-      color: lowStockCount > 0 ? 'text-amber-600' : 'text-green-600',
-      bgColor: lowStockCount > 0 ? 'bg-amber-100' : 'bg-green-100',
+      color: lowStockCount > 0 ? 'text-warning' : 'text-success',
+      bgColor: lowStockCount > 0 ? 'bg-warning-bg' : 'bg-success-bg',
     },
     {
       title: 'Total Challans',
       value: totalChallans,
       icon: FileText,
-      color: 'text-indigo-600',
-      bgColor: 'bg-indigo-100',
+      color: 'text-primary',
+      bgColor: 'bg-primary-container/10',
     },
   ];
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-unit-lg mb-unit-lg w-full">
       {cards.map((card, index) => {
         const Icon = card.icon;
         
         return (
-          <Card key={index} className="flex items-center p-6 border-0 shadow-sm ring-1 ring-[var(--color-border)]">
-            <div className={`p-4 rounded-xl ${card.bgColor} ${card.color} mr-4 flex-shrink-0`}>
-              <Icon size={24} />
+          <div key={index} className="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col justify-between hover:shadow-popover transition-shadow min-h-[150px]">
+            <div className="flex justify-between items-start mb-4">
+              <span className="text-label-md font-label-md text-secondary">{card.title}</span>
+              <div className={`p-2 rounded-lg ${card.bgColor} ${card.color}`}>
+                <Icon size={20} />
+              </div>
             </div>
             <div>
-              <p className="text-sm font-medium text-[var(--color-text-muted)] mb-1">{card.title}</p>
               {isLoading ? (
-                <div className="h-8 w-16 bg-slate-200 rounded animate-pulse"></div>
+                <div className="h-11 w-24 bg-surface-variant rounded animate-pulse"></div>
               ) : (
-                <h3 className="text-2xl font-bold text-[var(--color-text-main)]">
-                  {card.value !== null ? card.value : '--'}
-                </h3>
+                <div className="text-display-lg font-display-lg text-on-surface leading-none tracking-tight">
+                  {card.value !== null ? card.value : '0'}
+                </div>
               )}
             </div>
-          </Card>
+          </div>
         );
       })}
     </div>

@@ -18,6 +18,7 @@ import { StockMovements } from '../pages/inventory/StockMovements';
 import { Challans } from '../pages/challans/Challans';
 import { CreateChallan } from '../pages/challans/CreateChallan';
 import { ChallanDetails } from '../pages/challans/ChallanDetails';
+import { Profile } from '../pages/Profile';
 import { ROUTES } from '../utils/constants';
 
 export const AppRoutes: React.FC = () => {
@@ -59,6 +60,8 @@ export const AppRoutes: React.FC = () => {
             <Route path={`${ROUTES.CHALLANS}/new`} element={<CreateChallan />} />
           </Route>
           <Route path={`${ROUTES.CHALLANS}/:id`} element={<ChallanDetails />} />
+          
+          <Route path={ROUTES.PROFILE} element={<Profile />} />
         </Route>
       </Route>
       

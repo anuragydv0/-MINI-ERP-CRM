@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { PageHeader } from '../../components/layout/PageHeader';
-import { Card } from '../../components/common/Card';
 import { Button } from '../../components/common/Button';
 import { Input } from '../../components/common/Input';
 import { ArrowLeft, Plus, Trash2, CheckCircle } from 'lucide-react';
@@ -73,47 +72,52 @@ export const CreateChallan: React.FC = () => {
 
   return (
     <>
+      <div className="mb-4">
+        <button 
+          onClick={() => navigate(ROUTES.CHALLANS)}
+          className="flex items-center gap-2 text-label-md font-label-md text-secondary hover:text-primary transition-colors"
+        >
+          <ArrowLeft size={16} />
+          Back to Challans
+        </button>
+      </div>
+
       <PageHeader 
         title="Create Challan" 
         description="Draft a new sales challan" 
-      >
-        <Button variant="secondary" className="flex items-center gap-2" onClick={() => navigate(ROUTES.CHALLANS)}>
-          <ArrowLeft size={16} />
-          <span>Back</span>
-        </Button>
-      </PageHeader>
+      />
 
-      <div className="max-w-4xl">
+      <div className="max-w-4xl mx-auto">
         {successMessage && (
-          <div className="mb-6 p-4 bg-green-50 text-green-700 border border-green-200 rounded-lg flex items-center gap-3">
-            <CheckCircle size={20} className="text-green-600 flex-shrink-0" />
-            <span className="font-medium">{successMessage}</span>
+          <div className="mb-6 p-4 bg-[#ECFDF5] text-[#059669] border border-[#059669]/20 rounded-lg flex items-center gap-3">
+            <CheckCircle size={20} className="text-[#059669] flex-shrink-0" />
+            <span className="font-medium font-body-md text-body-md">{successMessage}</span>
           </div>
         )}
 
         {error && !validationErrors.items && !validationErrors.customerId && (
-          <div className="mb-6 p-4 bg-red-50 text-red-700 border border-red-200 rounded-lg">
+          <div className="mb-6 p-4 bg-error-container text-on-error-container border border-error-container rounded-lg text-body-sm">
             {error}
           </div>
         )}
 
-        <Card className="border-0 shadow-sm ring-1 ring-[var(--color-border)] p-6 md:p-8">
-          <form onSubmit={handleSubmit} className="space-y-8">
+        <div className="bg-surface border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+          <form onSubmit={handleSubmit} className="divide-y divide-outline-variant">
             
             {/* Customer Selection */}
-            <div>
-              <h3 className="text-sm font-semibold text-[var(--color-text-main)] border-b pb-2 mb-4">Customer Details</h3>
+            <div className="p-6 md:p-8">
+              <h3 className="text-title-md font-title-md font-semibold text-on-surface mb-6">Customer Details</h3>
               <div className="max-w-md">
-                <label className="block text-sm font-medium text-[var(--color-text-main)] mb-1">
-                  Select Customer <span className="text-red-500">*</span>
+                <label className="block text-label-md font-label-md text-on-surface font-semibold mb-1">
+                  Select Customer <span className="text-error">*</span>
                 </label>
                 <select
                   value={customerId}
                   onChange={(e) => setCustomerId(e.target.value)}
-                  className={`block w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-1 sm:text-sm
+                  className={`block w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-1 text-body-sm bg-surface text-on-surface
                     ${validationErrors.customerId 
-                      ? 'border-[var(--color-danger)] focus:ring-[var(--color-danger)] focus:border-[var(--color-danger)]' 
-                      : 'border-[var(--color-border)] focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)]'
+                      ? 'border-error focus:ring-error focus:border-error' 
+                      : 'border-outline-variant focus:ring-primary focus:border-primary'
                     }`}
                   required
                 >
@@ -123,23 +127,23 @@ export const CreateChallan: React.FC = () => {
                   ))}
                 </select>
                 {validationErrors.customerId && (
-                  <p className="mt-1 text-sm text-[var(--color-danger)]">{validationErrors.customerId[0]}</p>
+                  <p className="mt-1 text-label-md text-error">{validationErrors.customerId[0]}</p>
                 )}
               </div>
             </div>
 
             {/* Line Items */}
-            <div>
-              <div className="flex items-center justify-between border-b pb-2 mb-4">
-                <h3 className="text-sm font-semibold text-[var(--color-text-main)]">Line Items</h3>
-                <Button type="button" variant="secondary" onClick={handleAddItem} className="flex items-center gap-1.5 py-1 px-3 text-xs">
+            <div className="p-6 md:p-8 bg-surface-container-lowest">
+              <div className="flex items-center justify-between mb-6">
+                <h3 className="text-title-md font-title-md font-semibold text-on-surface">Line Items</h3>
+                <Button type="button" variant="secondary" onClick={handleAddItem} className="flex items-center gap-1.5 py-1.5 px-3 text-xs">
                   <Plus size={14} /> Add Product
                 </Button>
               </div>
 
               {items.length === 0 ? (
-                <div className="p-8 text-center bg-slate-50 border border-dashed border-[var(--color-border)] rounded-lg">
-                  <p className="text-[var(--color-text-muted)] mb-3">No products added to this challan.</p>
+                <div className="p-12 text-center bg-surface border border-dashed border-outline-variant rounded-xl">
+                  <p className="text-body-md text-secondary mb-4">No products added to this challan.</p>
                   <Button type="button" variant="secondary" onClick={handleAddItem}>
                     Add First Product
                   </Button>
@@ -148,15 +152,15 @@ export const CreateChallan: React.FC = () => {
                 <div className="space-y-4">
                   {items.map((item, index) => {
                     return (
-                      <div key={index} className="flex flex-col sm:flex-row items-start sm:items-end gap-4 p-4 bg-slate-50 rounded-lg border border-[var(--color-border)] relative">
+                      <div key={index} className="flex flex-col sm:flex-row items-start sm:items-end gap-4 p-5 bg-surface rounded-xl border border-outline-variant relative shadow-sm group">
                         <div className="w-full sm:flex-1">
-                          <label className="block text-xs font-medium text-[var(--color-text-muted)] mb-1">
+                          <label className="block text-label-md font-label-md text-secondary font-semibold mb-1.5">
                             Product
                           </label>
                           <select
                             value={item.productId}
                             onChange={(e) => handleItemChange(index, 'productId', e.target.value)}
-                            className="block w-full px-3 py-2 border border-[var(--color-border)] rounded-md focus:outline-none focus:ring-1 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] sm:text-sm bg-white"
+                            className="block w-full px-3 py-2 border border-outline-variant rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary text-body-sm bg-surface text-on-surface"
                             required
                           >
                             <option value="" disabled>Select a product...</option>
@@ -181,15 +185,15 @@ export const CreateChallan: React.FC = () => {
                           />
                         </div>
 
-                        <div className="hidden sm:block pb-1.5">
-                          <Button type="button" variant="ghost" onClick={() => handleRemoveItem(index)} className="text-red-500 hover:bg-red-50 hover:text-red-700 px-2">
+                        <div className="hidden sm:block pb-1">
+                          <Button type="button" variant="ghost" onClick={() => handleRemoveItem(index)} className="text-error hover:bg-error-container hover:text-error px-2.5 py-2">
                             <Trash2 size={18} />
                           </Button>
                         </div>
                         
                         {/* Mobile remove button */}
-                        <div className="sm:hidden absolute top-2 right-2">
-                          <button type="button" onClick={() => handleRemoveItem(index)} className="p-1 text-red-500 rounded hover:bg-red-50">
+                        <div className="sm:hidden absolute top-3 right-3">
+                          <button type="button" onClick={() => handleRemoveItem(index)} className="p-1.5 text-error rounded hover:bg-error-container">
                             <Trash2 size={16} />
                           </button>
                         </div>
@@ -197,13 +201,13 @@ export const CreateChallan: React.FC = () => {
                     );
                   })}
                   {validationErrors.items && (
-                    <p className="mt-1 text-sm text-[var(--color-danger)]">{validationErrors.items[0]}</p>
+                    <p className="mt-2 text-label-md text-error">{validationErrors.items[0]}</p>
                   )}
                 </div>
               )}
             </div>
 
-            <div className="flex justify-end gap-3 pt-4 border-t border-[var(--color-border)]">
+            <div className="flex justify-end gap-3 p-6 md:p-8 bg-surface">
               <Button 
                 type="button" 
                 variant="secondary" 
@@ -212,12 +216,12 @@ export const CreateChallan: React.FC = () => {
               >
                 Cancel
               </Button>
-              <Button type="submit" disabled={isLoading || items.length === 0}>
+              <Button type="submit" variant="primary" disabled={isLoading || items.length === 0}>
                 {isLoading ? 'Saving...' : 'Save Draft'}
               </Button>
             </div>
           </form>
-        </Card>
+        </div>
       </div>
     </>
   );

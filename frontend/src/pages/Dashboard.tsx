@@ -21,8 +21,8 @@ export const Dashboard: React.FC = () => {
         description={`Welcome back, ${user?.name || 'User'}! Here's an overview of your ERP operations.`} 
       >
         <Button 
-          variant="secondary" 
-          className="flex items-center gap-2"
+          variant="primary" 
+          className="flex items-center gap-2 bg-primary hover:bg-primary-container text-on-primary shadow-sm"
           onClick={dashboard.refresh}
           disabled={dashboard.isLoading}
         >
@@ -40,18 +40,23 @@ export const Dashboard: React.FC = () => {
         isLoading={dashboard.isLoading}
       />
       
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-        {/* Main Column - Takes 2/3 space on large screens */}
-        <div className="lg:col-span-2 space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(300px,1fr)] gap-unit-lg mb-unit-lg items-start">
+        {/* Main Column */}
+        <div className="flex flex-col w-full gap-unit-lg">
           <RecentChallansCard 
             challans={dashboard.recentChallans} 
             isLoading={dashboard.isLoading} 
             error={dashboard.errors.recentChallans} 
           />
+          <LowStockCard 
+            products={dashboard.lowStockProducts} 
+            isLoading={dashboard.isLoading} 
+            error={dashboard.errors.lowStock} 
+          />
         </div>
         
-        {/* Side Column - Takes 1/3 space on large screens */}
-        <div className="space-y-6">
+        {/* Side Column */}
+        <div className="flex flex-col w-full gap-unit-lg">
           <ChallanSummaryCard 
             summary={dashboard.challanSummary} 
             isLoading={dashboard.isLoading} 
@@ -59,14 +64,6 @@ export const Dashboard: React.FC = () => {
           />
           <QuickActions />
         </div>
-      </div>
-      
-      <div className="grid grid-cols-1 gap-6">
-        <LowStockCard 
-          products={dashboard.lowStockProducts} 
-          isLoading={dashboard.isLoading} 
-          error={dashboard.errors.lowStock} 
-        />
       </div>
     </>
   );

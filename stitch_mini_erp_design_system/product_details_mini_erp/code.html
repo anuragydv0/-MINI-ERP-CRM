@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Product Details - MINI ERP</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-high": "#eae6f4",
+                      "secondary": "#505f76",
+                      "on-secondary": "#ffffff",
+                      "surface-container-highest": "#e4e1ee",
+                      "tertiary": "#7e3000",
+                      "error-container": "#ffdad6",
+                      "on-secondary-fixed-variant": "#38485d",
+                      "surface-container": "#f0ecf9",
+                      "surface-variant": "#e4e1ee",
+                      "on-tertiary-fixed": "#351000",
+                      "tertiary-container": "#a44100",
+                      "surface-dim": "#dcd8e5",
+                      "background": "#fcf8ff",
+                      "on-secondary-container": "#54647a",
+                      "secondary-fixed-dim": "#b7c8e1",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "inverse-surface": "#302f39",
+                      "on-surface-variant": "#464555",
+                      "on-error-container": "#93000a",
+                      "on-surface": "#1b1b24",
+                      "inverse-primary": "#c3c0ff",
+                      "inverse-on-surface": "#f3effc",
+                      "on-background": "#1b1b24",
+                      "outline": "#777587",
+                      "on-secondary-fixed": "#0b1c30",
+                      "surface-tint": "#4d44e3",
+                      "surface": "#fcf8ff",
+                      "primary-fixed": "#e2dfff",
+                      "on-tertiary-fixed-variant": "#7b2f00",
+                      "on-primary-container": "#dad7ff",
+                      "error": "#ba1a1a",
+                      "on-tertiary-container": "#ffd2be",
+                      "on-tertiary": "#ffffff",
+                      "outline-variant": "#c7c4d8",
+                      "tertiary-fixed": "#ffdbcc",
+                      "primary": "#3525cd",
+                      "secondary-fixed": "#d3e4fe",
+                      "secondary-container": "#d0e1fb",
+                      "on-primary-fixed": "#0f0069",
+                      "surface-bright": "#fcf8ff",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-low": "#f5f2ff",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "on-primary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed-dim": "#ffb695",
+                      "primary-container": "#4f46e5"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "unit-lg": "24px",
+                      "unit-md": "16px",
+                      "gutter": "16px",
+                      "page-margin": "24px",
+                      "header-height": "64px",
+                      "sidebar-width": "240px",
+                      "unit-xs": "4px",
+                      "unit-sm": "8px"
+              },
+              "fontFamily": {
+                      "headline-sm": ["Inter"],
+                      "label-md": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "title-lg": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "mono-sm": ["jetbrainsMono"]
+              },
+              "fontSize": {
+                      "headline-sm": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                      "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "title-lg": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "mono-sm": ["12px", {"lineHeight": "16px", "fontWeight": "450"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        .card-surface {
+            background-color: #ffffff;
+            border: 1px solid #E2E8F0;
+        }
+        .table-row-hover:hover {
+            background-color: #F8FAFC;
+        }
+        .focus-ring:focus-within {
+            outline: 2px solid #4F46E5;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body class="h-full bg-[#F8FAFC] text-on-surface font-body-md text-body-md antialiased overflow-hidden flex">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-full py-unit-lg px-unit-sm gap-unit-md fixed left-0 top-0 h-full w-[240px] bg-surface-container-lowest border-r border-outline-variant z-50">
+<div class="px-4 mb-8">
+<h1 class="text-title-lg font-title-lg font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined fill text-primary">hexagon</span>
+                MINI ERP
+            </h1>
+<p class="text-label-md font-label-md text-secondary mt-1">Enterprise Suite</p>
+</div>
+<button class="mx-4 bg-primary-container text-on-primary-container text-body-md font-body-md font-medium py-2 px-4 rounded flex items-center justify-center gap-2 hover:bg-primary transition-colors duration-200">
+<span class="material-symbols-outlined">add</span>
+            New Entry
+        </button>
+<div class="flex-1 mt-6 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-surface-container-high rounded-full transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-surface-container-high rounded-full transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-label-md font-label-md">Customers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 bg-secondary-container text-on-secondary-container rounded-full transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined fill">inventory_2</span>
+<span class="text-label-md font-label-md font-bold">Products</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-surface-container-high rounded-full transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">warehouse</span>
+<span class="text-label-md font-label-md">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-surface-container-high rounded-full transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="text-label-md font-label-md">Challans</span>
+</a>
+</div>
+<div class="mt-auto pt-4 border-t border-outline-variant">
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-surface-container-high rounded-full transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col md:ml-[240px] h-full overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full h-16 px-page-margin sticky top-0 z-40 bg-surface border-b border-outline-variant">
+<!-- Mobile Brand / Menu (visible only on mobile) -->
+<div class="md:hidden flex items-center gap-4">
+<button class="text-secondary p-1">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-headline-sm font-headline-sm font-black text-primary">MINI ERP</span>
+</div>
+<!-- Global Search (Desktop left aligned) -->
+<div class="hidden md:flex items-center flex-1 max-w-md focus-ring rounded bg-surface-container-low h-10 px-3">
+<span class="material-symbols-outlined text-secondary mr-2">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-body-md font-body-md placeholder:text-secondary/70 h-full py-0" placeholder="Search across MINI ERP..." type="text"/>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4 ml-auto">
+<button class="text-secondary hover:text-primary transition-colors scale-95 active:scale-90 p-2">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-secondary hover:text-primary transition-colors scale-95 active:scale-90 p-2 hidden sm:block">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-2 hidden sm:block"></div>
+<div class="flex items-center gap-3 cursor-pointer">
+<div class="hidden sm:flex flex-col items-end">
+<span class="text-body-sm font-body-sm font-medium">Jane Doe</span>
+<span class="text-label-md font-label-md text-secondary">Admin Role</span>
+</div>
+<img class="w-9 h-9 rounded-full object-cover border border-outline-variant bg-surface-variant" data-alt="A small, professional avatar photo of a woman in a bright, modern corporate setting. She is wearing a smart blazer and smiling subtly. High-key lighting, minimalist background. 50-100 words detailed description." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNz6v939RkSMUjs8m-dDLQ_q8rbUK_g9uTfXvb8FCGqbp4RQ4hWEc4OlQX0T9ZLTyayHfbd-4ey7e_D1zdazE3h6V9-BlI-jK4xf3CbByEjNPGoviCFQEd8646QtKlVVoVXbDJIaE0h1RHaoqAsolJbOvIcXm8I4Dy2s3txJSlLJjCYT5Nv-5LGT5SD6BQUpW4UQrCYFcCA_cV_HwaZo5Rp7lZJ2TrB8a36QVYWj_ZNUzzF-q7K8s3"/>
+</div>
+</div>
+</header>
+<!-- Main Scrollable Content -->
+<main class="flex-1 overflow-y-auto p-4 md:p-page-margin bg-[#F8FAFC]">
+<!-- Breadcrumbs & Actions -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between mb-unit-lg gap-4">
+<div>
+<nav class="flex items-center gap-2 text-label-md font-label-md text-secondary mb-2">
+<a class="hover:text-primary transition-colors" href="#">Products</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Electronics</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-on-surface">PROD-8472</span>
+</nav>
+<div class="flex items-center gap-3">
+<h2 class="text-display-lg font-display-lg text-on-surface">Quantum Core Processor Q9</h2>
+<span class="px-2.5 py-0.5 rounded text-label-md font-label-md font-bold bg-[#ECFDF5] text-[#059669]">Active</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-4 py-2 bg-surface text-on-surface border border-outline-variant rounded text-body-md font-body-md font-medium hover:bg-surface-container-high transition-colors flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+                        Edit
+                    </button>
+<button class="px-4 py-2 bg-primary-container text-on-primary-container rounded text-body-md font-body-md font-medium hover:bg-primary transition-colors flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                        Create Order
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-unit-lg">
+<!-- Main Product Info (Col Span 8) -->
+<div class="lg:col-span-8 flex flex-col gap-unit-lg">
+<!-- Specifications Card -->
+<div class="card-surface rounded-lg p-unit-lg flex flex-col md:flex-row gap-6">
+<!-- Product Image Placeholder -->
+<div class="w-full md:w-[240px] h-[240px] bg-surface-container-low border border-outline-variant rounded flex items-center justify-center shrink-0 overflow-hidden relative">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A highly detailed, cinematic studio shot of a high-end computer processor chip resting on a sleek white reflective surface. The chip has metallic gold pins and a polished black heat spreader with futuristic laser-etched typography. Lighting is crisp and cool, highlighting the precision manufacturing. Modern minimalist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2vsdX69uqwbC7aJx4Xd-1XBj5MmxCKv0gMISvx9zz0-in2yAvYDVVJwROfhiO9nxbRP7rAMgvhVMqAwANFgFIdP6qJj_O8E_Kxnyir-hYGlUaEQC2r_DkAep3UEjLaF7Yi89XBsombW8KFKQazrcVCF8FLPPhaV9oV-BTX1ckiJiKRBBhTyiFLzaKuV3CxAOg4rp-R100rfcCfGrMiQtfPUPjrH5c1th86ur1F_5-3280XEqrcsCz"/>
+</div>
+<!-- Details -->
+<div class="flex-1">
+<h3 class="text-title-lg font-title-lg mb-4 border-b border-outline-variant pb-2">Product Specifications</h3>
+<div class="grid grid-cols-2 gap-y-4 gap-x-8 mt-4">
+<div>
+<span class="text-label-md font-label-md text-secondary block mb-1">SKU</span>
+<span class="text-body-md font-body-md font-mono text-on-surface">PRD-ELC-Q9-001</span>
+</div>
+<div>
+<span class="text-label-md font-label-md text-secondary block mb-1">Category</span>
+<span class="text-body-md font-body-md text-on-surface">Microprocessors</span>
+</div>
+<div>
+<span class="text-label-md font-label-md text-secondary block mb-1">Manufacturer</span>
+<span class="text-body-md font-body-md text-on-surface">Quantum Silicon Inc.</span>
+</div>
+<div>
+<span class="text-label-md font-label-md text-secondary block mb-1">Barcode (EAN)</span>
+<span class="text-body-md font-body-md font-mono text-on-surface">8901234567890</span>
+</div>
+<div class="col-span-2">
+<span class="text-label-md font-label-md text-secondary block mb-1">Description</span>
+<p class="text-body-sm font-body-sm text-on-surface-variant leading-relaxed">
+                                        Next-generation 16-core, 32-thread processor designed for intensive workstation applications. Features a base clock of 3.8 GHz and a boost clock up to 5.2 GHz. Thermal Design Power (TDP) of 125W. Includes integrated AI acceleration modules.
+                                    </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Stock Movement History -->
+<div class="card-surface rounded-lg overflow-hidden flex flex-col">
+<div class="px-unit-lg py-4 border-b border-outline-variant flex justify-between items-center bg-surface">
+<h3 class="text-title-lg font-title-lg text-on-surface">Recent Stock Movements</h3>
+<button class="text-primary text-body-sm font-body-sm font-medium hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-lowest">
+<th class="py-3 px-unit-lg text-label-md font-label-md text-secondary font-medium">Date</th>
+<th class="py-3 px-unit-lg text-label-md font-label-md text-secondary font-medium">Type</th>
+<th class="py-3 px-unit-lg text-label-md font-label-md text-secondary font-medium">Reference</th>
+<th class="py-3 px-unit-lg text-label-md font-label-md text-secondary font-medium text-right">Qty</th>
+<th class="py-3 px-unit-lg text-label-md font-label-md text-secondary font-medium">Balance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-outline-variant/50 table-row-hover transition-colors">
+<td class="py-3 px-unit-lg text-body-sm font-body-sm whitespace-nowrap">Today, 10:42 AM</td>
+<td class="py-3 px-unit-lg">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-label-md font-label-md bg-[#EFF6FF] text-[#1D4ED8]">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> Inbound
+                                            </span>
+</td>
+<td class="py-3 px-unit-lg text-body-sm font-body-sm text-secondary font-mono">PO-2023-1142</td>
+<td class="py-3 px-unit-lg text-body-md font-body-md font-medium text-[#059669] text-right">+250</td>
+<td class="py-3 px-unit-lg text-body-sm font-body-sm">1,240</td>
+</tr>
+<tr class="border-b border-outline-variant/50 table-row-hover transition-colors">
+<td class="py-3 px-unit-lg text-body-sm font-body-sm whitespace-nowrap">Yesterday, 14:15</td>
+<td class="py-3 px-unit-lg">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-label-md font-label-md bg-[#FEF2F2] text-[#B91C1C]">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span> Outbound
+                                            </span>
+</td>
+<td class="py-3 px-unit-lg text-body-sm font-body-sm text-secondary font-mono">SO-2023-8891</td>
+<td class="py-3 px-unit-lg text-body-md font-body-md font-medium text-[#B91C1C] text-right">-12</td>
+<td class="py-3 px-unit-lg text-body-sm font-body-sm">990</td>
+</tr>
+<tr class="table-row-hover transition-colors">
+<td class="py-3 px-unit-lg text-body-sm font-body-sm whitespace-nowrap">Oct 24, 09:00 AM</td>
+<td class="py-3 px-unit-lg">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-label-md font-label-md bg-[#FEF2F2] text-[#B91C1C]">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span> Outbound
+                                            </span>
+</td>
+<td class="py-3 px-unit-lg text-body-sm font-body-sm text-secondary font-mono">SO-2023-8874</td>
+<td class="py-3 px-unit-lg text-body-md font-body-md font-medium text-[#B91C1C] text-right">-45</td>
+<td class="py-3 px-unit-lg text-body-sm font-body-sm">1,002</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Secondary Info (Col Span 4) -->
+<div class="lg:col-span-4 flex flex-col gap-unit-lg">
+<!-- Pricing Card -->
+<div class="card-surface rounded-lg p-unit-lg">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-title-lg font-title-lg">Pricing</h3>
+<span class="material-symbols-outlined text-secondary">payments</span>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-end border-b border-outline-variant pb-3">
+<div>
+<span class="text-label-md font-label-md text-secondary block">Retail Price (MSRP)</span>
+<span class="text-headline-sm font-headline-sm font-bold text-on-surface">$499.00</span>
+</div>
+</div>
+<div class="flex justify-between items-center py-1">
+<span class="text-body-sm font-body-sm text-secondary">Cost Price</span>
+<span class="text-body-md font-body-md font-medium">$310.00</span>
+</div>
+<div class="flex justify-between items-center py-1">
+<span class="text-body-sm font-body-sm text-secondary">Wholesale Price</span>
+<span class="text-body-md font-body-md font-medium">$385.00</span>
+</div>
+<div class="flex justify-between items-center py-1">
+<span class="text-body-sm font-body-sm text-secondary">Margin</span>
+<span class="text-body-md font-body-md font-medium text-[#059669]">37.8%</span>
+</div>
+</div>
+</div>
+<!-- Inventory Status Card -->
+<div class="card-surface rounded-lg p-unit-lg">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-title-lg font-title-lg">Inventory Status</h3>
+<span class="material-symbols-outlined text-secondary">inventory</span>
+</div>
+<!-- Sparkline graphic placeholder -->
+<div class="h-16 w-full mb-6 flex items-end gap-1 opacity-70">
+<div class="w-full h-[30%] bg-outline-variant rounded-t"></div>
+<div class="w-full h-[45%] bg-outline-variant rounded-t"></div>
+<div class="w-full h-[40%] bg-outline-variant rounded-t"></div>
+<div class="w-full h-[60%] bg-outline-variant rounded-t"></div>
+<div class="w-full h-[80%] bg-outline-variant rounded-t"></div>
+<div class="w-full h-[70%] bg-outline-variant rounded-t"></div>
+<div class="w-full h-[100%] bg-primary/40 rounded-t"></div>
+</div>
+<div class="space-y-4">
+<div class="bg-surface-container-low p-3 rounded flex justify-between items-center border border-outline-variant/50">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-[#3525cd]"></div>
+<span class="text-body-sm font-body-sm font-medium">Available to Sell</span>
+</div>
+<span class="text-title-lg font-title-lg font-bold">890</span>
+</div>
+<div class="flex justify-between items-center px-2">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-[#f59e0b]"></div>
+<span class="text-body-sm font-body-sm text-secondary">Committed (Orders)</span>
+</div>
+<span class="text-body-md font-body-md font-mono">350</span>
+</div>
+<div class="flex justify-between items-center px-2">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-[#94a3b8]"></div>
+<span class="text-body-sm font-body-sm text-secondary">On Hand (Total Physical)</span>
+</div>
+<span class="text-body-md font-body-md font-mono">1,240</span>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant flex justify-between items-center px-2">
+<span class="text-label-md font-label-md text-secondary uppercase tracking-wider">Reorder Point</span>
+<span class="text-body-sm font-body-sm font-medium">500 units</span>
+</div>
+</div>
+</div>
+<!-- Warehouse Locations -->
+<div class="card-surface rounded-lg p-unit-lg">
+<h3 class="text-title-lg font-title-lg mb-4">Locations</h3>
+<div class="space-y-3">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px] mt-0.5">warehouse</span>
+<div>
+<span class="text-body-sm font-body-sm font-medium block">Main DC (New York)</span>
+<span class="text-label-md font-label-md text-secondary">Bin: A-14-Shelf-3</span>
+<div class="text-body-xs mt-1">940 units</div>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px] mt-0.5">warehouse</span>
+<div>
+<span class="text-body-sm font-body-sm font-medium block">West Coast Hub (LA)</span>
+<span class="text-label-md font-label-md text-secondary">Bin: C-02-Floor</span>
+<div class="text-body-xs mt-1">300 units</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Challan Details - MINI ERP</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "surface-container-high": "#eae6f4",
+                            "secondary": "#505f76",
+                            "on-secondary": "#ffffff",
+                            "surface-container-highest": "#e4e1ee",
+                            "tertiary": "#7e3000",
+                            "error-container": "#ffdad6",
+                            "on-secondary-fixed-variant": "#38485d",
+                            "surface-container": "#f0ecf9",
+                            "surface-variant": "#e4e1ee",
+                            "on-tertiary-fixed": "#351000",
+                            "tertiary-container": "#a44100",
+                            "surface-dim": "#dcd8e5",
+                            "background": "#fcf8ff",
+                            "on-secondary-container": "#54647a",
+                            "secondary-fixed-dim": "#b7c8e1",
+                            "on-primary-fixed-variant": "#3323cc",
+                            "inverse-surface": "#302f39",
+                            "on-surface-variant": "#464555",
+                            "on-error-container": "#93000a",
+                            "on-surface": "#1b1b24",
+                            "inverse-primary": "#c3c0ff",
+                            "inverse-on-surface": "#f3effc",
+                            "on-background": "#1b1b24",
+                            "outline": "#777587",
+                            "on-secondary-fixed": "#0b1c30",
+                            "surface-tint": "#4d44e3",
+                            "surface": "#fcf8ff",
+                            "primary-fixed": "#e2dfff",
+                            "on-tertiary-fixed-variant": "#7b2f00",
+                            "on-primary-container": "#dad7ff",
+                            "error": "#ba1a1a",
+                            "on-tertiary-container": "#ffd2be",
+                            "on-tertiary": "#ffffff",
+                            "outline-variant": "#c7c4d8",
+                            "tertiary-fixed": "#ffdbcc",
+                            "primary": "#3525cd",
+                            "secondary-fixed": "#d3e4fe",
+                            "secondary-container": "#d0e1fb",
+                            "on-primary-fixed": "#0f0069",
+                            "surface-bright": "#fcf8ff",
+                            "surface-container-lowest": "#ffffff",
+                            "surface-container-low": "#f5f2ff",
+                            "primary-fixed-dim": "#c3c0ff",
+                            "on-primary": "#ffffff",
+                            "on-error": "#ffffff",
+                            "tertiary-fixed-dim": "#ffb695",
+                            "primary-container": "#4f46e5"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.125rem",
+                            "lg": "0.25rem",
+                            "xl": "0.5rem",
+                            "full": "0.75rem"
+                    },
+                    "spacing": {
+                            "unit-lg": "24px",
+                            "unit-md": "16px",
+                            "gutter": "16px",
+                            "page-margin": "24px",
+                            "header-height": "64px",
+                            "sidebar-width": "240px",
+                            "unit-xs": "4px",
+                            "unit-sm": "8px"
+                    },
+                    "fontFamily": {
+                            "headline-sm": ["Inter"],
+                            "label-md": ["Inter"],
+                            "display-lg": ["Inter"],
+                            "body-md": ["Inter"],
+                            "title-lg": ["Inter"],
+                            "body-sm": ["Inter"],
+                            "mono-sm": ["jetbrainsMono"]
+                    },
+                    "fontSize": {
+                            "headline-sm": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                            "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                            "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                            "title-lg": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                            "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                            "mono-sm": ["12px", {"lineHeight": "16px", "fontWeight": "450"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased flex h-screen overflow-hidden">
+<!-- SideNavBar Component -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 h-full w-[240px] bg-surface-container-lowest border-r border-outline-variant py-unit-lg px-unit-sm gap-unit-md z-50">
+<!-- Header -->
+<div class="px-4 mb-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]">layers</span>
+</div>
+<div>
+<h1 class="text-title-lg font-title-lg font-bold text-primary">MINI ERP</h1>
+<p class="text-label-md font-label-md text-secondary">Enterprise Suite</p>
+</div>
+</div>
+</div>
+<!-- CTA -->
+<div class="px-2 mb-4">
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-on-primary py-2 px-4 rounded-full font-label-md text-label-md hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Entry
+            </button>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 flex flex-col gap-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-surface-container-high rounded-full transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-surface-container-high rounded-full transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Customers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-surface-container-high rounded-full transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Products</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-surface-container-high rounded-full transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="warehouse">warehouse</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</a>
+<!-- Active State Navigation -->
+<a class="flex items-center gap-3 px-4 py-2 bg-secondary-container text-on-secondary-container rounded-full transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="description" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="font-label-md text-label-md font-bold">Challans</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-surface-container-high rounded-full transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 md:ml-[240px] flex flex-col h-full overflow-hidden">
+<!-- TopNavBar Component -->
+<header class="flex justify-between items-center w-full h-header-height px-page-margin sticky top-0 z-40 bg-surface border-b border-outline-variant shrink-0">
+<!-- Mobile Brand (Hidden on Desktop) -->
+<div class="md:hidden flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">menu</span>
+<span class="text-headline-sm font-headline-sm font-black text-primary">MINI ERP</span>
+</div>
+<!-- Search Bar -->
+<div class="hidden md:flex flex-1 max-w-md items-center bg-surface-container-low border border-outline-variant rounded-full px-4 py-1.5 focus-within:ring-2 focus-within:ring-primary focus-within:border-primary transition-all">
+<span class="material-symbols-outlined text-secondary mr-2 text-[20px]">search</span>
+<input class="bg-transparent border-none outline-none text-body-md font-body-md w-full placeholder-secondary text-on-surface focus:ring-0" placeholder="Search global..." type="text"/>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4">
+<button class="text-secondary hover:text-primary transition-colors scale-95 active:scale-90 relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-secondary hover:text-primary transition-colors scale-95 active:scale-90">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-6 w-px bg-outline-variant hidden sm:block"></div>
+<div class="hidden sm:flex flex-col items-end mr-2">
+<span class="font-label-md text-label-md text-on-surface">John Doe</span>
+<span class="font-label-md text-[10px] text-secondary">Admin Role</span>
+</div>
+<img class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A professional headshot of a corporate user, neutral expression, soft studio lighting, clean light background, suitable for a business application avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0pnQzvYuI4b4IBdicJxhpgq8kSAotboaO2nz1nV29GLGvdntbD6nTZS9yj6lGkg2glcMUSohxWdp9P83h_-qiVhlBGA5YM64ibelzFB9kZZa0biO7R0qtMzc0VcZcEEZ4iLgl0OCNLc08kwzt9HVybI_acTA7PYyvzPtb2Rt5KMLiy2e-4A_pENllOElkgsBuVjpHAZth0fJKGA87EC8CnjtLDYO0CBYVM2wBPJj2S6N9Gd0VVyF6"/>
+</div>
+</header>
+<!-- Page Content Scrollable Area -->
+<main class="flex-1 overflow-y-auto bg-background p-page-margin">
+<!-- Page Header & Actions -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-unit-lg gap-4">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface">Challan Details</h2>
+<div class="flex items-center gap-2 mt-1">
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors" href="#">Challans</a>
+<span class="material-symbols-outlined text-[14px] text-secondary">chevron_right</span>
+<span class="font-label-md text-label-md text-on-surface">CHL-2023-0892</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded hover:bg-surface-container-high transition-colors text-on-surface font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-[18px]">print</span>
+                        Print
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded hover:bg-surface-container-high transition-colors text-on-surface font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Export PDF
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded hover:bg-primary-container transition-colors font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+                        Edit
+                    </button>
+</div>
+</div>
+<!-- Document Canvas -->
+<div class="max-w-5xl mx-auto bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<!-- Document Header -->
+<div class="p-8 border-b border-outline-variant flex flex-col md:flex-row justify-between items-start gap-8">
+<!-- Company Info -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 mb-2">
+<div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">layers</span>
+</div>
+<span class="font-title-lg text-title-lg font-bold tracking-tight text-on-surface">MINI ERP Inc.</span>
+</div>
+<p class="font-body-md text-body-md text-secondary max-w-[200px]">
+                            123 Business Avenue, Tech Park Phase 2<br/>
+                            San Francisco, CA 94105<br/>
+                            contact@minierp.com
+                        </p>
+</div>
+<!-- Challan Meta -->
+<div class="flex flex-col items-end gap-1 text-right">
+<h3 class="font-headline-sm text-headline-sm text-on-surface uppercase tracking-wide">Delivery Challan</h3>
+<div class="mt-2 grid grid-cols-2 gap-x-4 gap-y-2 text-right">
+<span class="font-label-md text-label-md text-secondary">Challan No:</span>
+<span class="font-mono-sm text-mono-sm font-semibold text-on-surface">CHL-2023-0892</span>
+<span class="font-label-md text-label-md text-secondary">Date:</span>
+<span class="font-body-md text-body-md text-on-surface">Oct 24, 2023</span>
+<span class="font-label-md text-label-md text-secondary">Reference:</span>
+<span class="font-body-md text-body-md text-on-surface">PO-99120</span>
+</div>
+<div class="mt-4 px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">pending_actions</span>
+<span class="font-label-md text-label-md">Pending Delivery</span>
+</div>
+</div>
+</div>
+<!-- Parties Info -->
+<div class="p-8 border-b border-outline-variant grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Bill To -->
+<div>
+<h4 class="font-label-md text-label-md text-secondary uppercase tracking-wider mb-2">Billed To</h4>
+<p class="font-title-lg text-title-lg text-on-surface font-semibold">Acme Corp Logistics</p>
+<p class="font-body-md text-body-md text-secondary mt-1">
+                            ATTN: Procurement Dept.<br/>
+                            456 Industrial Blvd, Suite 100<br/>
+                            Austin, TX 78701
+                        </p>
+<p class="font-body-md text-body-md text-on-surface mt-2">
+<span class="material-symbols-outlined text-[14px] align-middle mr-1 text-secondary">call</span> (555) 019-2837
+                        </p>
+</div>
+<!-- Ship To -->
+<div>
+<h4 class="font-label-md text-label-md text-secondary uppercase tracking-wider mb-2">Shipped To</h4>
+<p class="font-title-lg text-title-lg text-on-surface font-semibold">Acme Warehouse #4</p>
+<p class="font-body-md text-body-md text-secondary mt-1">
+                            Loading Dock B<br/>
+                            789 Distribution Way<br/>
+                            Dallas, TX 75201
+                        </p>
+<p class="font-body-md text-body-md text-on-surface mt-2">
+<span class="material-symbols-outlined text-[14px] align-middle mr-1 text-secondary">local_shipping</span> Expected: Oct 26, 2023
+                        </p>
+</div>
+</div>
+<!-- Line Items Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="py-3 px-8 font-label-md text-label-md text-secondary uppercase w-12 text-center">#</th>
+<th class="py-3 px-4 font-label-md text-label-md text-secondary uppercase">Item Description</th>
+<th class="py-3 px-4 font-label-md text-label-md text-secondary uppercase text-right">HSN/SAC</th>
+<th class="py-3 px-4 font-label-md text-label-md text-secondary uppercase text-right">Qty</th>
+<th class="py-3 px-4 font-label-md text-label-md text-secondary uppercase text-right">Rate</th>
+<th class="py-3 px-8 font-label-md text-label-md text-secondary uppercase text-right">Amount</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="py-4 px-8 text-center text-secondary">1</td>
+<td class="py-4 px-4">
+<div class="font-semibold group-hover:text-primary transition-colors">Industrial Steel Bearings</div>
+<div class="text-secondary font-label-md text-label-md mt-0.5">SKU: SB-9902-X</div>
+</td>
+<td class="py-4 px-4 text-right text-secondary">8482</td>
+<td class="py-4 px-4 text-right font-mono-sm">500 <span class="text-secondary text-[10px]">pcs</span></td>
+<td class="py-4 px-4 text-right font-mono-sm">$12.50</td>
+<td class="py-4 px-8 text-right font-mono-sm font-semibold">$6,250.00</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="py-4 px-8 text-center text-secondary">2</td>
+<td class="py-4 px-4">
+<div class="font-semibold group-hover:text-primary transition-colors">Heavy Duty Lubricant (20L)</div>
+<div class="text-secondary font-label-md text-label-md mt-0.5">SKU: LUB-20L-HD</div>
+</td>
+<td class="py-4 px-4 text-right text-secondary">2710</td>
+<td class="py-4 px-4 text-right font-mono-sm">10 <span class="text-secondary text-[10px]">drums</span></td>
+<td class="py-4 px-4 text-right font-mono-sm">$145.00</td>
+<td class="py-4 px-8 text-right font-mono-sm font-semibold">$1,450.00</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="py-4 px-8 text-center text-secondary">3</td>
+<td class="py-4 px-4">
+<div class="font-semibold group-hover:text-primary transition-colors">Safety Goggles (Standard)</div>
+<div class="text-secondary font-label-md text-label-md mt-0.5">SKU: SG-STD-01</div>
+</td>
+<td class="py-4 px-4 text-right text-secondary">9004</td>
+<td class="py-4 px-4 text-right font-mono-sm">50 <span class="text-secondary text-[10px]">pairs</span></td>
+<td class="py-4 px-4 text-right font-mono-sm">$8.00</td>
+<td class="py-4 px-8 text-right font-mono-sm font-semibold">$400.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Summary Section -->
+<div class="p-8 bg-surface-container-lowest flex flex-col md:flex-row justify-between items-start gap-8 border-t border-outline-variant">
+<!-- Notes / Terms -->
+<div class="w-full md:w-1/2">
+<h4 class="font-label-md text-label-md text-secondary uppercase tracking-wider mb-2">Terms & Notes</h4>
+<div class="p-4 bg-surface-container-low rounded border border-outline-variant">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                                1. Goods once delivered in good condition cannot be returned.<br/>
+                                2. Report any discrepancies within 24 hours of receipt.<br/>
+                                3. This is a computer generated document. No signature is required.
+                            </p>
+</div>
+</div>
+<!-- Totals -->
+<div class="w-full md:w-[320px] flex flex-col gap-3">
+<div class="flex justify-between items-center font-body-md text-body-md text-on-surface">
+<span class="text-secondary">Subtotal</span>
+<span class="font-mono-sm font-semibold">$8,100.00</span>
+</div>
+<div class="flex justify-between items-center font-body-md text-body-md text-on-surface">
+<span class="text-secondary">Tax (8.5%)</span>
+<span class="font-mono-sm">$688.50</span>
+</div>
+<div class="flex justify-between items-center font-body-md text-body-md text-on-surface">
+<span class="text-secondary">Shipping</span>
+<span class="font-mono-sm">$150.00</span>
+</div>
+<div class="h-px w-full bg-outline-variant my-1"></div>
+<div class="flex justify-between items-center font-title-lg text-title-lg text-primary">
+<span class="font-bold">Grand Total</span>
+<span class="font-mono-sm font-bold">$8,938.50</span>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="p-6 bg-surface-container border-t border-outline-variant flex justify-end gap-3 rounded-b-xl">
+<button class="px-6 py-2 bg-surface-container-lowest border border-outline-variant rounded hover:bg-surface-container-high transition-colors text-on-surface font-label-md text-label-md font-semibold">
+                        Cancel Challan
+                    </button>
+<button class="px-6 py-2 bg-primary text-on-primary rounded hover:bg-primary-container transition-colors font-label-md text-label-md font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                        Confirm Delivery
+                    </button>
+</div>
+</div>
+<!-- Bottom spacing -->
+<div class="h-12"></div>
+</main>
+</div>
+</body></html>

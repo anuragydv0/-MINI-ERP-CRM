@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MINI ERP - Create Challan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#eae6f4",
+                        "secondary": "#505f76",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#e4e1ee",
+                        "tertiary": "#7e3000",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "surface-container": "#f0ecf9",
+                        "surface-variant": "#e4e1ee",
+                        "on-tertiary-fixed": "#351000",
+                        "tertiary-container": "#a44100",
+                        "surface-dim": "#dcd8e5",
+                        "background": "#fcf8ff",
+                        "on-secondary-container": "#54647a",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "inverse-surface": "#302f39",
+                        "on-surface-variant": "#464555",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#1b1b24",
+                        "inverse-primary": "#c3c0ff",
+                        "inverse-on-surface": "#f3effc",
+                        "on-background": "#1b1b24",
+                        "outline": "#777587",
+                        "on-secondary-fixed": "#0b1c30",
+                        "surface-tint": "#4d44e3",
+                        "surface": "#fcf8ff",
+                        "primary-fixed": "#e2dfff",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "on-primary-container": "#dad7ff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#ffd2be",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#c7c4d8",
+                        "tertiary-fixed": "#ffdbcc",
+                        "primary": "#3525cd",
+                        "secondary-fixed": "#d3e4fe",
+                        "secondary-container": "#d0e1fb",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-bright": "#fcf8ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f5f2ff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "primary-container": "#4f46e5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit-lg": "24px",
+                        "unit-md": "16px",
+                        "gutter": "16px",
+                        "page-margin": "24px",
+                        "header-height": "64px",
+                        "sidebar-width": "240px",
+                        "unit-xs": "4px",
+                        "unit-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "mono-sm": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "title-lg": ["18px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "mono-sm": ["12px", { "lineHeight": "16px", "fontWeight": "450" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom Scrollbar for better UI */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fcf8ff; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #dcd8e5; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c7c4d8; 
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-on-surface font-body-md h-screen overflow-hidden flex">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[240px] bg-surface-container-lowest border-r border-outline-variant z-50 flex flex-col py-unit-lg px-unit-sm gap-unit-md hidden md:flex">
+<!-- Brand -->
+<div class="px-4 mb-8 flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-container text-on-primary flex items-center justify-center font-bold">
+                M
+            </div>
+<div>
+<h1 class="text-title-lg font-title-lg font-bold text-primary">MINI ERP</h1>
+<p class="text-label-md font-label-md text-secondary">Enterprise Suite</p>
+</div>
+</div>
+<!-- CTA -->
+<div class="px-2 mb-6">
+<button class="w-full bg-primary-container text-on-primary rounded-lg py-2.5 px-4 font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-primary transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Entry
+            </button>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 flex flex-col gap-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-surface-container-high rounded-full transition-colors duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-surface-container-high rounded-full transition-colors duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary">group</span>
+<span class="text-label-md font-label-md">Customers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-surface-container-high rounded-full transition-colors duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary">inventory_2</span>
+<span class="text-label-md font-label-md">Products</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-surface-container-high rounded-full transition-colors duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary">warehouse</span>
+<span class="text-label-md font-label-md">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 bg-secondary-container text-on-secondary-container rounded-full transition-colors duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined text-[20px] fill text-primary">description</span>
+<span class="text-label-md font-label-md font-bold">Challans</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-surface-container-high rounded-full transition-colors duration-200 ease-in-out group mt-auto" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-[240px] flex flex-col h-full overflow-hidden relative">
+<!-- TopNavBar -->
+<header class="docked full-width top-0 h-header-height bg-surface border-b border-outline-variant flex justify-between items-center w-full px-page-margin sticky z-40">
+<!-- Mobile Menu & Brand -->
+<div class="flex items-center gap-4 md:hidden">
+<button class="text-secondary p-1 rounded-full hover:bg-surface-container-high">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-headline-sm font-headline-sm font-black text-primary">MINI ERP</span>
+</div>
+<!-- Breadcrumbs / Page Title (Desktop) -->
+<div class="hidden md:flex items-center gap-2 text-secondary">
+<span class="text-label-md font-label-md hover:text-primary cursor-pointer transition-colors">Challans</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-label-md font-label-md font-bold text-on-surface">Create New Challan</span>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center bg-surface-container-lowest border border-outline-variant rounded-full px-3 py-1.5 focus-within:ring-2 focus-within:ring-primary-container focus-within:border-primary-container transition-shadow">
+<span class="material-symbols-outlined text-[18px] text-secondary">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-48 py-0 px-2 text-on-surface placeholder-secondary" placeholder="Search..." type="text"/>
+</div>
+<button class="text-secondary hover:text-primary transition-colors p-1 relative scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full border border-surface"></span>
+</button>
+<button class="text-secondary hover:text-primary transition-colors p-1 scale-95 active:scale-90 transition-transform hidden sm:block">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-6 w-px bg-outline-variant mx-2 hidden sm:block"></div>
+<div class="flex items-center gap-3 cursor-pointer">
+<div class="hidden sm:flex flex-col items-end">
+<span class="text-label-md font-label-md text-on-surface">Admin User</span>
+<span class="text-[10px] text-secondary">Admin Role</span>
+</div>
+<img alt="User Avatar" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A small, professional portrait photograph of a business person against a clean studio background. The lighting is soft and even, typical of corporate headshots. The person is smiling slightly. The image is cropped to a square, suitable for an avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChyfq0UUChzcHpqKmqpibNtXC1FxiaH3bH7oLMeffzhxD1muIfwzzmbB8qj35IbV4XSElfShBa8YF_t6WF6n27VphXFjmIQSAly2RldXAMJtBcnvPZbr1mThDVxtvYfZ9mUJq88Mw0_e57HiCWBBaZE6no9M62P8SKqQ-FB5SpjV3wuZJ4SbyaOWdGNHLsyGNiAJgDMDz02ffybcM9tPPdvWzwk6o2ofiy3EDf65wmOgpAsEenMKWn"/>
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<div class="flex-1 overflow-y-auto p-4 md:p-page-margin">
+<div class="max-w-5xl mx-auto">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-unit-lg gap-4">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">New Delivery Challan</h2>
+<p class="text-body-sm font-body-sm text-secondary mt-1">Create a new outward delivery document for customer shipment.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 border border-outline-variant rounded-lg text-body-sm font-label-md bg-surface-container-lowest hover:bg-surface-container-high transition-colors">Save Draft</button>
+<button class="px-4 py-2 rounded-lg text-body-sm font-label-md bg-primary-container text-on-primary hover:bg-primary transition-colors shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+                            Create Challan
+                        </button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-unit-lg">
+<!-- Left Column: Form Sections -->
+<div class="lg:col-span-2 flex flex-col gap-unit-lg">
+<!-- Section 1: Header Info -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+<h3 class="text-title-lg font-title-lg text-on-surface flex items-center gap-2 mb-6 border-b border-surface-variant pb-3">
+<span class="material-symbols-outlined text-primary">feed</span>
+                                Challan Details
+                            </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-label-md font-label-md text-secondary mb-1">Challan Number</label>
+<div class="relative">
+<input class="w-full bg-surface-container-high border border-outline-variant rounded-lg px-3 py-2 text-body-sm font-mono-sm text-on-surface focus:outline-none" readonly="" type="text" value="CHL-2023-0042"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-[16px] text-secondary">lock</span>
+</div>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-secondary mb-1">Challan Date <span class="text-error">*</span></label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-body-sm text-on-surface focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-shadow" type="date"/>
+</div>
+</div>
+<div class="md:col-span-2">
+<label class="block text-label-md font-label-md text-secondary mb-1">Reference PO / SO</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-body-sm text-on-surface focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-shadow" placeholder="e.g. PO-89234" type="text"/>
+</div>
+</div>
+</div>
+<!-- Section 2: Customer Selection -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 relative overflow-hidden">
+<h3 class="text-title-lg font-title-lg text-on-surface flex items-center gap-2 mb-6 border-b border-surface-variant pb-3">
+<span class="material-symbols-outlined text-primary">domain</span>
+                                Customer Information
+                            </h3>
+<div class="space-y-4">
+<div>
+<label class="block text-label-md font-label-md text-secondary mb-1">Select Customer <span class="text-error">*</span></label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-[18px] text-secondary">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg pl-9 pr-3 py-2 text-body-sm text-on-surface focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-shadow" placeholder="Search customer by name or GSTIN..." type="text"/>
+</div>
+</div>
+<!-- Selected Customer Card (Mock State) -->
+<div class="bg-surface-container rounded-lg p-4 border border-outline-variant flex items-start justify-between">
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold font-title-lg">
+                                            AC
+                                        </div>
+<div>
+<h4 class="text-body-md font-bold text-on-surface">Acme Corporation Ltd.</h4>
+<p class="text-body-sm text-secondary mt-0.5">GSTIN: 27AADCB2230M1Z2</p>
+<p class="text-label-md text-secondary mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+                                                124 Industrial Estate, Andheri East, Mumbai 400093
+                                            </p>
+</div>
+</div>
+<button class="text-secondary hover:text-error transition-colors p-1">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Section 3: Items Builder -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="flex justify-between items-center mb-6 border-b border-surface-variant pb-3">
+<h3 class="text-title-lg font-title-lg text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">inventory</span>
+                                    Line Items
+                                </h3>
+<button class="text-body-sm font-label-md text-primary hover:text-primary-container flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[16px]">add_circle</span>
+                                    Add Item
+                                </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-surface-variant">
+<th class="py-2 pr-4 text-label-md font-label-md text-secondary w-[40%]">Product / Description</th>
+<th class="py-2 px-4 text-label-md font-label-md text-secondary w-24">HSN</th>
+<th class="py-2 px-4 text-label-md font-label-md text-secondary w-24 text-right">Qty</th>
+<th class="py-2 px-4 text-label-md font-label-md text-secondary w-24 text-right">Rate</th>
+<th class="py-2 pl-4 text-label-md font-label-md text-secondary w-28 text-right">Amount</th>
+<th class="py-2 w-10"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-variant">
+<!-- Row 1 -->
+<tr class="group hover:bg-surface-container-high transition-colors">
+<td class="py-3 pr-4">
+<input class="w-full bg-transparent border border-transparent group-hover:border-outline-variant focus:border-primary-container rounded px-2 py-1 text-body-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-primary-container focus:bg-surface-container-lowest transition-all" type="text" value="Industrial Widget Pro"/>
+</td>
+<td class="py-3 px-4">
+<input class="w-full bg-transparent border border-transparent group-hover:border-outline-variant focus:border-primary-container rounded px-2 py-1 text-body-sm text-secondary focus:outline-none focus:ring-1 focus:ring-primary-container focus:bg-surface-container-lowest transition-all" type="text" value="8481"/>
+</td>
+<td class="py-3 px-4">
+<input class="w-full text-right bg-transparent border border-transparent group-hover:border-outline-variant focus:border-primary-container rounded px-2 py-1 text-body-sm font-mono-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-primary-container focus:bg-surface-container-lowest transition-all" type="number" value="150"/>
+</td>
+<td class="py-3 px-4">
+<input class="w-full text-right bg-transparent border border-transparent group-hover:border-outline-variant focus:border-primary-container rounded px-2 py-1 text-body-sm font-mono-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-primary-container focus:bg-surface-container-lowest transition-all" type="number" value="45.00"/>
+</td>
+<td class="py-3 pl-4 text-right font-mono-sm text-body-sm text-on-surface">
+                                                6,750.00
+                                            </td>
+<td class="py-3 text-right">
+<button class="text-outline-variant hover:text-error transition-colors p-1 opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-surface-container-high transition-colors">
+<td class="py-3 pr-4">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded px-2 py-1 text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" placeholder="Search product..." type="text"/>
+</td>
+<td class="py-3 px-4">
+<input class="w-full bg-transparent border border-transparent group-hover:border-outline-variant focus:border-primary-container rounded px-2 py-1 text-body-sm text-secondary focus:outline-none focus:ring-1 focus:ring-primary-container focus:bg-surface-container-lowest transition-all" placeholder="HSN" type="text"/>
+</td>
+<td class="py-3 px-4">
+<input class="w-full text-right bg-transparent border border-transparent group-hover:border-outline-variant focus:border-primary-container rounded px-2 py-1 text-body-sm font-mono-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-primary-container focus:bg-surface-container-lowest transition-all" placeholder="0" type="number"/>
+</td>
+<td class="py-3 px-4">
+<input class="w-full text-right bg-transparent border border-transparent group-hover:border-outline-variant focus:border-primary-container rounded px-2 py-1 text-body-sm font-mono-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-primary-container focus:bg-surface-container-lowest transition-all" placeholder="0.00" type="number"/>
+</td>
+<td class="py-3 pl-4 text-right font-mono-sm text-body-sm text-secondary">
+                                                0.00
+                                            </td>
+<td class="py-3 text-right">
+<button class="text-outline-variant hover:text-error transition-colors p-1 opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Column: Summary & Actions -->
+<div class="flex flex-col gap-unit-lg">
+<!-- Status / Meta Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 shadow-sm">
+<h4 class="text-label-md font-label-md text-secondary uppercase tracking-wider mb-4">Document Status</h4>
+<div class="flex items-center gap-3 mb-4">
+<div class="w-2 h-2 rounded-full bg-secondary-fixed-dim"></div>
+<span class="text-body-sm font-medium">Draft (Unsaved)</span>
+</div>
+<div class="space-y-3 pt-3 border-t border-surface-variant">
+<div>
+<label class="block text-label-md font-label-md text-secondary mb-1">E-Way Bill Req.</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-1.5 text-body-sm text-on-surface focus:ring-2 focus:ring-primary-container focus:border-primary-container">
+<option>Not Required</option>
+<option>Required - Pending</option>
+</select>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-secondary mb-1">Vehicle No.</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-1.5 text-body-sm text-on-surface focus:ring-2 focus:ring-primary-container uppercase font-mono-sm" placeholder="e.g. MH 01 AB 1234" type="text"/>
+</div>
+</div>
+</div>
+<!-- Summary Card -->
+<div class="bg-surface-container-highest border border-outline-variant rounded-xl p-6 shadow-sm">
+<h3 class="text-title-lg font-title-lg text-on-surface mb-4">Summary</h3>
+<div class="space-y-3 mb-6">
+<div class="flex justify-between text-body-sm text-on-surface">
+<span>Subtotal</span>
+<span class="font-mono-sm">₹ 6,750.00</span>
+</div>
+<div class="flex justify-between text-body-sm text-secondary">
+<span>CGST (9%)</span>
+<span class="font-mono-sm">₹ 607.50</span>
+</div>
+<div class="flex justify-between text-body-sm text-secondary">
+<span>SGST (9%)</span>
+<span class="font-mono-sm">₹ 607.50</span>
+</div>
+<div class="flex justify-between text-body-sm text-secondary">
+<span>Discount</span>
+<span class="font-mono-sm text-error">- ₹ 0.00</span>
+</div>
+</div>
+<div class="border-t border-outline-variant pt-4 mb-6">
+<div class="flex justify-between items-center">
+<span class="text-body-md font-bold text-on-surface">Total Value</span>
+<span class="text-headline-sm font-headline-sm text-primary font-mono-sm">₹ 7,965.00</span>
+</div>
+</div>
+<button class="w-full py-3 rounded-lg text-body-md font-label-md bg-primary-container text-on-primary hover:bg-primary transition-colors shadow-md flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">description</span>
+                                Generate Challan
+                            </button>
+</div>
+<!-- Notes / Terms -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5">
+<label class="block text-label-md font-label-md text-secondary mb-2">Remarks / Internal Notes</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-body-sm text-on-surface focus:ring-2 focus:ring-primary-container resize-none" placeholder="Add any special instructions..." rows="3"></textarea>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

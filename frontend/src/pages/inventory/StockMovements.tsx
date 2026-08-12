@@ -1,15 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { PageHeader } from '../../components/layout/PageHeader';
-import { Card } from '../../components/common/Card';
 import { Button } from '../../components/common/Button';
-import { ArrowLeft, ArrowDownCircle, ArrowUpCircle, AlertCircle, Plus, Minus, CheckCircle } from 'lucide-react';
+import { ArrowLeft, ArrowDownCircle, ArrowUpCircle, Plus, Minus, CheckCircle, AlertCircle, PlusCircle, MinusCircle } from 'lucide-react';
 import { ROUTES } from '../../utils/constants';
 import { useStockMovements } from '../../hooks/useStockMovements';
 import { useInventory } from '../../hooks/useInventory';
 import { useProduct } from '../../hooks/useProduct';
 import { ErrorState } from '../../components/common/ErrorState';
-import { Badge } from '../../components/common/Badge';
 import { Modal } from '../../components/common/Modal';
 import { Input } from '../../components/common/Input';
 import { Can } from '../../components/auth/Can';
@@ -72,22 +70,27 @@ export const StockMovements: React.FC = () => {
   if (isLoadingProduct && !product) {
     return (
       <div className="p-8 space-y-6 max-w-4xl animate-pulse">
-        <div className="h-10 bg-slate-200 rounded w-1/3"></div>
-        <div className="h-40 bg-slate-100 rounded-xl w-full"></div>
+        <div className="h-10 bg-surface-variant rounded w-1/3"></div>
+        <div className="h-40 bg-surface-variant/50 rounded-xl w-full border border-outline-variant/30"></div>
       </div>
     );
   }
 
   if (productError || !product) {
     return (
-      <div className="p-8">
-        <ErrorState 
-          title="Product Not Found" 
-          message={productError || "The requested product could not be found."}
-          onRetry={() => navigate(ROUTES.INVENTORY)}
-        />
-        <div className="mt-4 flex justify-center">
-          <Button variant="secondary" onClick={() => navigate(ROUTES.INVENTORY)}>Back to Inventory</Button>
+      <div className="p-8 w-full max-w-2xl mx-auto mt-12">
+        <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-8 text-center shadow-sm">
+          <div className="w-16 h-16 bg-error-container text-error rounded-full flex items-center justify-center mx-auto mb-4">
+            <AlertCircle size={32} />
+          </div>
+          <h2 className="text-display-sm font-display-sm text-on-surface font-bold mb-2">Product Not Found</h2>
+          <p className="text-body-lg font-body-lg text-secondary mb-8">
+            {productError || "The requested product could not be found."}
+          </p>
+          <Button variant="secondary" onClick={() => navigate(ROUTES.INVENTORY)} className="mx-auto flex items-center gap-2">
+            <ArrowLeft size={16} />
+            Back to Inventory
+          </Button>
         </div>
       </div>
     );
@@ -95,129 +98,138 @@ export const StockMovements: React.FC = () => {
 
   return (
     <>
+      <div className="mb-4">
+        <button 
+          onClick={() => navigate(ROUTES.INVENTORY)}
+          className="flex items-center gap-2 text-label-md font-label-md text-secondary hover:text-primary transition-colors"
+        >
+          <ArrowLeft size={16} />
+          Back to Inventory
+        </button>
+      </div>
+
       <PageHeader 
         title="Stock Management" 
         description={`Manage inventory for ${product.name}`} 
-      >
-        <Button variant="secondary" className="flex items-center gap-2" onClick={() => navigate(ROUTES.INVENTORY)}>
-          <ArrowLeft size={16} />
-          <span>Back to Inventory</span>
-        </Button>
-      </PageHeader>
+      />
 
       <div className="space-y-6">
         {/* Success Feedback */}
         {successMessage && (
-          <div className="p-4 bg-green-50 text-green-700 border border-green-200 rounded-lg flex items-center gap-3">
-            <CheckCircle size={20} className="text-green-600 flex-shrink-0" />
-            <span className="font-medium">{successMessage}</span>
+          <div className="p-4 bg-[#ECFDF5] text-[#059669] border border-[#059669]/20 rounded-lg flex items-center gap-3">
+            <CheckCircle size={20} className="text-[#059669] flex-shrink-0" />
+            <span className="font-medium font-body-md text-body-md">{successMessage}</span>
           </div>
         )}
 
         {/* Product Overview Card */}
-        <Card className="border-0 shadow-sm ring-1 ring-[var(--color-border)] p-6">
+        <div className="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
-              <h2 className="text-xl font-bold text-[var(--color-text-main)] mb-1">{product.name}</h2>
-              <div className="flex items-center gap-3 text-sm text-[var(--color-text-muted)]">
-                <span>SKU: {product.sku}</span>
-                <span className="px-1.5 py-0.5 bg-slate-100 rounded text-xs">{product.warehouse}</span>
+              <h2 className="text-headline-sm font-headline-sm font-bold text-on-surface mb-1">{product.name}</h2>
+              <div className="flex items-center gap-3 text-body-sm font-body-sm text-secondary">
+                <span className="font-mono-sm">SKU: {product.sku}</span>
+                <span className="px-1.5 py-0.5 bg-surface-container-high rounded text-xs">{product.warehouse}</span>
               </div>
             </div>
             
-            <div className="flex items-center gap-8 bg-slate-50 p-4 rounded-xl border border-[var(--color-border)]">
+            <div className="flex items-center gap-8 bg-surface-container-low p-4 rounded-xl border border-outline-variant">
               <div>
-                <p className="text-xs text-[var(--color-text-muted)] uppercase tracking-wider font-semibold mb-1">Current Stock</p>
+                <p className="text-label-md font-label-md text-secondary uppercase tracking-wider mb-1">Current Stock</p>
                 <div className="flex items-baseline gap-2">
-                  <span className={`text-3xl font-black ${product.currentStock === 0 ? 'text-red-600' : product.currentStock <= product.minimumStock ? 'text-amber-600' : 'text-slate-800'}`}>
+                  <span className={`text-display-lg font-display-lg font-black ${product.currentStock === 0 ? 'text-error' : product.currentStock <= product.minimumStock ? 'text-tertiary-container' : 'text-on-surface'}`}>
                     {product.currentStock}
                   </span>
-                  <span className="text-sm text-slate-500 font-medium">units</span>
+                  <span className="text-body-sm font-body-sm text-secondary font-medium">units</span>
                 </div>
               </div>
               
-              <div className="h-12 w-px bg-slate-200"></div>
+              <div className="h-12 w-px bg-outline-variant"></div>
               
               <div className="flex flex-col gap-2">
                 <Can permission="STOCK_IN">
-                  <Button onClick={() => setModalType('IN')} className="flex items-center justify-center gap-2 py-1.5 px-3 h-8">
+                  <Button variant="primary" onClick={() => setModalType('IN')} className="flex items-center justify-center gap-2 py-1.5 px-3 h-8 text-label-md font-label-md w-full">
                     <Plus size={14} /> Stock IN
                   </Button>
                 </Can>
                 <Can permission="STOCK_OUT">
-                  <Button onClick={() => setModalType('OUT')} variant="danger" className="flex items-center justify-center gap-2 py-1.5 px-3 h-8" disabled={product.currentStock === 0}>
+                  <Button onClick={() => setModalType('OUT')} variant="secondary" className="flex items-center justify-center gap-2 py-1.5 px-3 h-8 text-label-md font-label-md border-error/50 text-error hover:bg-error-container/50 w-full" disabled={product.currentStock === 0}>
                     <Minus size={14} /> Stock OUT
                   </Button>
                 </Can>
               </div>
             </div>
           </div>
-        </Card>
+        </div>
 
         {/* Movement History */}
-        <Card className="border-0 shadow-sm ring-1 ring-[var(--color-border)] overflow-hidden flex flex-col">
-          <div className="p-5 border-b border-[var(--color-border)] bg-white">
-            <h3 className="text-lg font-semibold text-[var(--color-text-main)]">Movement History</h3>
+        <div className="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden flex flex-col min-h-[400px]">
+          <div className="p-5 border-b border-outline-variant bg-surface-container-lowest">
+            <h3 className="text-title-lg font-title-lg font-bold text-on-surface">Movement History</h3>
           </div>
 
-          <div className="flex-1 overflow-auto bg-slate-50/50">
+          <div className="flex-1 overflow-x-auto custom-scrollbar bg-surface relative">
             {movementsError ? (
-              <div className="p-8">
+              <div className="p-8 h-full flex flex-col items-center justify-center">
                 <ErrorState title="Error Loading History" message={movementsError} onRetry={() => fetchMovements(productId!)} />
               </div>
             ) : isLoadingMovements ? (
               <div className="p-6 space-y-4">
                 {Array.from({ length: 4 }).map((_, i) => (
-                  <div key={i} className="animate-pulse h-12 bg-slate-200 rounded w-full"></div>
+                  <div key={i} className="animate-pulse h-12 bg-surface-variant/50 rounded w-full border border-outline-variant/30"></div>
                 ))}
               </div>
             ) : movements.length === 0 ? (
-              <div className="py-12 text-center">
-                <p className="text-[var(--color-text-muted)] font-medium">No stock movements found for this product.</p>
+              <div className="py-12 text-center flex flex-col items-center justify-center h-full">
+                <p className="text-body-lg text-secondary font-medium">No stock movements found for this product.</p>
               </div>
             ) : (
-              <table className="min-w-full divide-y divide-[var(--color-border)]">
-                <thead className="bg-slate-50">
-                  <tr>
-                    <th scope="col" className="px-6 py-3 text-left text-xs font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
+              <table className="w-full text-left border-collapse min-w-[700px]">
+                <thead className="bg-surface-container-low sticky top-0">
+                  <tr className="border-b border-outline-variant">
+                    <th className="px-6 py-3 text-label-md font-label-md text-secondary font-semibold uppercase tracking-wider">
                       Type
                     </th>
-                    <th scope="col" className="px-6 py-3 text-left text-xs font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
+                    <th className="px-6 py-3 text-label-md font-label-md text-secondary font-semibold uppercase tracking-wider">
                       Quantity
                     </th>
-                    <th scope="col" className="px-6 py-3 text-left text-xs font-semibold text-[var(--color-text-muted)] uppercase tracking-wider hidden sm:table-cell">
+                    <th className="px-6 py-3 text-label-md font-label-md text-secondary font-semibold uppercase tracking-wider hidden sm:table-cell">
                       Reason
                     </th>
-                    <th scope="col" className="px-6 py-3 text-right text-xs font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">
+                    <th className="px-6 py-3 text-right text-label-md font-label-md text-secondary font-semibold uppercase tracking-wider">
                       Date
                     </th>
                   </tr>
                 </thead>
-                <tbody className="bg-white divide-y divide-[var(--color-border)]">
+                <tbody className="divide-y divide-outline-variant">
                   {movements.map((movement) => (
-                    <tr key={movement.id} className="hover:bg-slate-50 transition-colors">
-                      <td className="px-6 py-4 whitespace-nowrap">
+                    <tr key={movement.id} className="hover:bg-surface-container-low/50 transition-colors">
+                      <td className="px-6 py-4">
                         {movement.type === 'IN' ? (
-                          <Badge variant="success" className="flex w-fit items-center gap-1.5"><ArrowDownCircle size={12} /> STOCK IN</Badge>
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#ECFDF5] text-[#059669] uppercase tracking-wider border border-[#059669]/20">
+                            <ArrowDownCircle size={12} /> STOCK IN
+                          </span>
                         ) : (
-                          <Badge variant="danger" className="flex w-fit items-center gap-1.5"><ArrowUpCircle size={12} /> STOCK OUT</Badge>
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FEF2F2] text-[#DC2626] uppercase tracking-wider border border-[#DC2626]/20">
+                            <ArrowUpCircle size={12} /> STOCK OUT
+                          </span>
                         )}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <span className={`text-sm font-bold ${movement.type === 'IN' ? 'text-green-700' : 'text-red-700'}`}>
+                      <td className="px-6 py-4">
+                        <span className={`text-body-md font-bold font-mono ${movement.type === 'IN' ? 'text-[#059669]' : 'text-[#DC2626]'}`}>
                           {movement.type === 'IN' ? '+' : '-'}{movement.quantity}
                         </span>
                       </td>
                       <td className="px-6 py-4 hidden sm:table-cell">
-                        <div className="text-sm text-[var(--color-text-main)] max-w-md truncate" title={movement.reason}>
+                        <div className="text-body-sm text-on-surface max-w-md truncate" title={movement.reason}>
                           {movement.reason}
                         </div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-right">
-                        <div className="text-sm text-[var(--color-text-main)]">
+                      <td className="px-6 py-4 text-right">
+                        <div className="text-body-sm font-medium text-on-surface">
                           {new Date(movement.createdAt).toLocaleDateString()}
                         </div>
-                        <div className="text-xs text-[var(--color-text-muted)] mt-0.5">
+                        <div className="text-xs text-secondary mt-0.5 font-mono">
                           {new Date(movement.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </div>
                       </td>
@@ -227,7 +239,7 @@ export const StockMovements: React.FC = () => {
               </table>
             )}
           </div>
-        </Card>
+        </div>
       </div>
 
       {/* Stock Operation Modal */}
@@ -237,14 +249,15 @@ export const StockMovements: React.FC = () => {
         title={modalType === 'IN' ? 'Confirm Stock IN' : 'Confirm Stock OUT'}
         footer={
           <>
-            <Button variant="ghost" onClick={handleCloseModal} disabled={isOperationLoading}>
+            <Button variant="secondary" onClick={handleCloseModal} disabled={isOperationLoading}>
               Cancel
             </Button>
             <Button 
-              variant={modalType === 'IN' ? 'primary' : 'danger'} 
+              variant="primary" 
               onClick={handleSubmitOperation}
               disabled={isOperationLoading || !quantity || quantity <= 0 || !reason.trim()}
               isLoading={isOperationLoading}
+              className={modalType === 'OUT' ? 'bg-error hover:bg-error/90' : ''}
             >
               Confirm {modalType === 'IN' ? 'Stock IN' : 'Stock OUT'}
             </Button>
@@ -252,15 +265,17 @@ export const StockMovements: React.FC = () => {
         }
       >
         <div className="space-y-4">
-          <div className="flex items-start gap-4 p-4 bg-slate-50 rounded-lg border border-[var(--color-border)] mb-2">
-            <AlertCircle size={24} className="text-blue-600 flex-shrink-0 mt-0.5" />
+          <div className={`flex items-start gap-4 p-4 rounded-lg border mb-2 ${modalType === 'IN' ? 'bg-primary-container/10 border-primary-container/30' : 'bg-error-container/10 border-error-container/30'}`}>
+            <div className={`w-10 h-10 rounded-lg flex items-center justify-center border shrink-0 ${modalType === 'IN' ? 'bg-surface-container border-primary-container text-primary' : 'bg-surface-container border-error-container text-error/70'}`}>
+              {modalType === 'IN' ? <PlusCircle size={20} /> : <MinusCircle size={20} />}
+            </div>
             <div>
-              <h4 className="text-sm font-semibold text-slate-800">Product: {product.name}</h4>
-              <p className="text-sm text-slate-600 mt-1">
-                Current Available Stock: <span className="font-bold">{product.currentStock}</span>
+              <h4 className="text-body-md font-semibold text-on-surface">{product.name}</h4>
+              <p className="text-body-sm text-secondary mt-1">
+                Current Available Stock: <span className="font-bold font-mono">{product.currentStock}</span>
               </p>
               {modalType === 'OUT' && (
-                <p className="text-xs text-amber-600 mt-2 font-medium">
+                <p className="text-xs text-error mt-2 font-medium">
                   This operation will reduce the available stock.
                 </p>
               )}
@@ -268,7 +283,7 @@ export const StockMovements: React.FC = () => {
           </div>
 
           {operationError && !validationErrors.quantity && !validationErrors.reason && (
-            <div className="p-3 bg-red-50 text-red-700 border border-red-200 rounded-md text-sm">
+            <div className="p-3 bg-error-container text-on-error-container border border-error-container rounded-md text-body-sm">
               {operationError}
             </div>
           )}
@@ -287,19 +302,19 @@ export const StockMovements: React.FC = () => {
             />
             
             <div>
-              <label className="block text-sm font-medium text-[var(--color-text-main)] mb-1">
-                Reason / Reference <span className="text-red-500">*</span>
+              <label className="block text-label-md font-label-md text-on-surface font-semibold mb-1">
+                Reason / Reference <span className="text-error">*</span>
               </label>
               <textarea
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                className="block w-full px-3 py-2 border border-[var(--color-border)] rounded-md focus:outline-none focus:ring-1 focus:ring-[var(--color-primary)] focus:border-[var(--color-primary)] sm:text-sm"
+                className="block w-full px-3 py-2 border border-outline-variant rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary text-body-sm text-on-surface bg-surface"
                 rows={3}
                 placeholder={modalType === 'IN' ? "e.g., PO-1234 Received" : "e.g., Damaged goods removed"}
                 required
               />
               {validationErrors.reason && (
-                <p className="mt-1 text-sm text-[var(--color-danger)]">{validationErrors.reason[0]}</p>
+                <p className="mt-1 text-label-md text-error">{validationErrors.reason[0]}</p>
               )}
             </div>
           </div>
