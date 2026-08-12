@@ -395,7 +395,7 @@ export const getChallans = async (
       : {}),
   };
 
-  const [challans, total] = await prisma.$transaction([
+  const [challans, total] = await Promise.all([
     prisma.challan.findMany({
       where,
       skip,
@@ -458,7 +458,7 @@ export const getChallanSummary = async () => {
     confirmed,
     cancelled,
     quantityResult,
-  ] = await prisma.$transaction([
+  ] = await Promise.all([
     prisma.challan.count(),
 
     prisma.challan.count({
