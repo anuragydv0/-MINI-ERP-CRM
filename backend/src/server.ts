@@ -12,10 +12,14 @@ import { authorize } from "./middleware/role.middleware.js";
 
 import customerRoutes from "./routes/customer.routes.js";
 
+import followupRoutes from "./routes/followup.routes.js";
+import productRoutes from "./routes/product.routes.js";
 import {
   authenticate,
   type AuthenticatedRequest,
 } from "./middleware/auth.middleware.js";
+
+import challanRoutes from "./routes/challan.routes.js";
 
 const app = express();
 
@@ -49,7 +53,9 @@ app.use(morgan("dev"));
 app.use("/api/auth", authRoutes);
 
 app.use("/api/customers", customerRoutes);
-
+app.use("/api/customers", followupRoutes);
+app.use("/api/products", productRoutes);
+app.use("/api/challans", challanRoutes);
 app.use("/api/auth", authRoutes);
 app.get(
   "/api/protected-test",
