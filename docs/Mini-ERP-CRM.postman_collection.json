@@ -1,0 +1,874 @@
+{
+  "info": {
+    "name": "Mini ERP / CRM",
+    "description": "Complete API collection for the Mini ERP / CRM application.\n\n## Setup\n1. Import this collection into Postman.\n2. Set collection variables: `baseUrl`, `adminEmail`, `adminPassword` (and other role credentials).\n3. Run **Login (Admin)** first — the test script auto-captures the JWT into `{{authToken}}`.\n4. All subsequent requests use `Authorization: Bearer {{authToken}}`.\n\n## Base URL\n`http://localhost:5000/api` (default local)\n\n## Authentication\nJWT Bearer token. Send as `Authorization: Bearer <token>` header.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl",           "value": "http://localhost:5000/api", "type": "string" },
+    { "key": "authToken",         "value": "",                          "type": "string" },
+    { "key": "adminEmail",        "value": "admin@minierp.com",         "type": "string" },
+    { "key": "adminPassword",     "value": "Admin@123",                 "type": "string" },
+    { "key": "salesEmail",        "value": "sales@minierp.com",         "type": "string" },
+    { "key": "salesPassword",     "value": "Sales@123",                 "type": "string" },
+    { "key": "warehouseEmail",    "value": "warehouse@minierp.com",     "type": "string" },
+    { "key": "warehousePassword", "value": "Warehouse@123",             "type": "string" },
+    { "key": "accountsEmail",     "value": "accounts@minierp.com",      "type": "string" },
+    { "key": "accountsPassword",  "value": "Accounts@123",              "type": "string" },
+    { "key": "customerId",        "value": "",                          "type": "string" },
+    { "key": "productId",         "value": "",                          "type": "string" },
+    { "key": "challanId",         "value": "",                          "type": "string" },
+    { "key": "followUpId",        "value": "",                          "type": "string" },
+    { "key": "userId",            "value": "",                          "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "01 Authentication",
+      "item": [
+        {
+          "name": "Login (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.success && json.data && json.data.token) {",
+                  "  pm.collectionVariables.set('authToken', json.data.token);",
+                  "  console.log('authToken captured:', json.data.token.substring(0, 20) + '...');",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}"
+            },
+            "description": "Authenticate and receive a JWT token. The test script automatically captures the token into `{{authToken}}` for use by all other requests.\n\n**Auth required:** No\n**Expected:** 200 with `{ success: true, data: { token, user } }`\n**On failure:** 401 with `{ success: false, message: ... }`"
+          }
+        },
+        {
+          "name": "Login (Sales)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.success && json.data && json.data.token) {",
+                  "  pm.collectionVariables.set('authToken', json.data.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{salesEmail}}\",\n  \"password\": \"{{salesPassword}}\"\n}"
+            },
+            "description": "Login as SALES role. Captures token into `{{authToken}}`."
+          }
+        },
+        {
+          "name": "Login (Warehouse)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.success && json.data && json.data.token) {",
+                  "  pm.collectionVariables.set('authToken', json.data.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{warehouseEmail}}\",\n  \"password\": \"{{warehousePassword}}\"\n}"
+            },
+            "description": "Login as WAREHOUSE role. Captures token into `{{authToken}}`."
+          }
+        },
+        {
+          "name": "Login (Accounts)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.success && json.data && json.data.token) {",
+                  "  pm.collectionVariables.set('authToken', json.data.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{accountsEmail}}\",\n  \"password\": \"{{accountsPassword}}\"\n}"
+            },
+            "description": "Login as ACCOUNTS role. Captures token into `{{authToken}}`."
+          }
+        },
+        {
+          "name": "Get Current User (me)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": { "raw": "{{baseUrl}}/auth/me", "host": ["{{baseUrl}}"], "path": ["auth", "me"] },
+            "description": "Returns the authenticated user's profile from the JWT.\n\n**Auth required:** Yes\n**Expected:** 200 with `{ success: true, data: { id, name, email, role } }`\n**On failure:** 401"
+          }
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"] },
+            "description": "Checks API and database connectivity.\n\n**Auth required:** No\n**Expected:** 200 with `{ success: true, message: '...', database: 'connected' }`"
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Customers",
+      "item": [
+        {
+          "name": "List Customers",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/customers?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["customers"],
+              "query": [
+                { "key": "page",   "value": "1",  "description": "Page number (default: 1)" },
+                { "key": "limit",  "value": "10", "description": "Records per page (default: 10, max: 100)" },
+                { "key": "search", "value": "",   "description": "Search by name, mobile, or email", "disabled": true },
+                { "key": "status", "value": "",   "description": "Filter: LEAD | ACTIVE | INACTIVE",  "disabled": true },
+                { "key": "customerType", "value": "", "description": "Filter: RETAIL | WHOLESALE | DISTRIBUTOR", "disabled": true }
+              ]
+            },
+            "description": "Returns a paginated list of customers. Supports search and filtering.\n\n**Auth required:** Yes (any role)\n**Expected:** 200 with `{ success, data, page, limit, total, totalPages }`"
+          }
+        },
+        {
+          "name": "List Customers — Search",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/customers?search=acme&page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["customers"],
+              "query": [
+                { "key": "search", "value": "acme" },
+                { "key": "page",   "value": "1" },
+                { "key": "limit",  "value": "10" }
+              ]
+            },
+            "description": "Search customers by name, mobile, or email (case-insensitive)."
+          }
+        },
+        {
+          "name": "List Customers — Filter by Status",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/customers?status=ACTIVE",
+              "host": ["{{baseUrl}}"],
+              "path": ["customers"],
+              "query": [
+                { "key": "status", "value": "ACTIVE", "description": "LEAD | ACTIVE | INACTIVE" }
+              ]
+            },
+            "description": "Filter customers by status."
+          }
+        },
+        {
+          "name": "Get Customer by ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/customers/{{customerId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["customers", "{{customerId}}"]
+            },
+            "description": "Returns full customer details.\n\n**Auth required:** Yes (any role)\n**Expected:** 200 or 404"
+          }
+        },
+        {
+          "name": "Create Customer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.success && json.data && json.data.id) {",
+                  "  pm.collectionVariables.set('customerId', json.data.id);",
+                  "  console.log('customerId captured:', json.data.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" },
+              { "key": "Content-Type",   "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/customers", "host": ["{{baseUrl}}"], "path": ["customers"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Acme Corporation\",\n  \"mobile\": \"9876543210\",\n  \"email\": \"contact@acmecorp.example\",\n  \"businessName\": \"Acme Corp Pvt Ltd\",\n  \"gstNumber\": \"27AABCU9603R1ZX\",\n  \"customerType\": \"WHOLESALE\",\n  \"address\": \"123 Business Park, Mumbai, MH 400001\",\n  \"status\": \"ACTIVE\",\n  \"followUpDate\": \"2026-09-01T10:00:00.000Z\",\n  \"notes\": \"Key account — quarterly review required.\"\n}"
+            },
+            "description": "Create a new customer. Captures `customerId` into collection variable.\n\n**Auth required:** Yes — ADMIN or SALES\n**Required fields:** name, mobile, customerType, address\n**Optional:** email, businessName, gstNumber, status, followUpDate, notes\n**customerType:** RETAIL | WHOLESALE | DISTRIBUTOR\n**status:** LEAD | ACTIVE | INACTIVE (default: LEAD)\n**Expected:** 201"
+          }
+        },
+        {
+          "name": "Update Customer",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" },
+              { "key": "Content-Type",   "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customers/{{customerId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["customers", "{{customerId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ACTIVE\",\n  \"notes\": \"Updated during Q3 review.\"\n}"
+            },
+            "description": "Partial update of a customer. All fields are optional (PATCH semantics via partial Zod schema).\n\n**Auth required:** Yes — ADMIN or SALES\n**Expected:** 200 or 404"
+          }
+        },
+        {
+          "name": "Delete Customer",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/customers/{{customerId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["customers", "{{customerId}}"]
+            },
+            "description": "Permanently delete a customer.\n\n**Auth required:** Yes — ADMIN only\n**Expected:** 200 or 404\n**Note:** Will fail if customer has associated challans (foreign key constraint)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Products",
+      "item": [
+        {
+          "name": "List Products",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/products?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"],
+              "query": [
+                { "key": "page",      "value": "1" },
+                { "key": "limit",     "value": "10" },
+                { "key": "search",    "value": "", "disabled": true, "description": "Search by name or SKU" },
+                { "key": "category",  "value": "", "disabled": true, "description": "Filter by category" },
+                { "key": "warehouse", "value": "", "disabled": true, "description": "Filter by warehouse/location" }
+              ]
+            },
+            "description": "Returns paginated list of products.\n\n**Auth required:** Yes (any role)"
+          }
+        },
+        {
+          "name": "Get Product by ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/products/{{productId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "{{productId}}"]
+            },
+            "description": "Returns full product details including current stock.\n\n**Auth required:** Yes (any role)"
+          }
+        },
+        {
+          "name": "Get Low Stock Products",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/products/low-stock",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "low-stock"]
+            },
+            "description": "Returns products where `currentStock <= minimumStock`.\n\n**Auth required:** Yes (any role)\n**Used by:** Dashboard low-stock widget"
+          }
+        },
+        {
+          "name": "Create Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.success && json.data && json.data.id) {",
+                  "  pm.collectionVariables.set('productId', json.data.id);",
+                  "  console.log('productId captured:', json.data.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" },
+              { "key": "Content-Type",   "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/products", "host": ["{{baseUrl}}"], "path": ["products"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Widget A\",\n  \"sku\": \"SKU-TEST-001\",\n  \"category\": \"Electronics\",\n  \"unitPrice\": 499.99,\n  \"currentStock\": 100,\n  \"minimumStock\": 10,\n  \"warehouse\": \"Warehouse A\"\n}"
+            },
+            "description": "Create a new product. Captures `productId` into collection variable.\n\n**Auth required:** Yes — ADMIN or WAREHOUSE\n**Required:** name (min 2), sku (unique), category, unitPrice (>0), warehouse\n**Optional:** currentStock (default 0), minimumStock (default 0)\n**Expected:** 201\n**409:** Duplicate SKU"
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" },
+              { "key": "Content-Type",   "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/products/{{productId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "{{productId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unitPrice\": 549.99,\n  \"minimumStock\": 15\n}"
+            },
+            "description": "Partial update of a product. All fields optional.\n\n**Auth required:** Yes — ADMIN or WAREHOUSE\n**Expected:** 200 or 404"
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/products/{{productId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "{{productId}}"]
+            },
+            "description": "Permanently delete a product.\n\n**Auth required:** Yes — ADMIN only\n**Note:** Will fail if product has associated stock movements or challan items."
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Inventory",
+      "item": [
+        {
+          "name": "Stock IN",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" },
+              { "key": "Content-Type",   "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/products/{{productId}}/stock-in",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "{{productId}}", "stock-in"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 50,\n  \"reason\": \"Received from supplier — PO-2026-001\"\n}"
+            },
+            "description": "Add stock to a product. Creates a StockMovement record (type: IN).\n\n**Auth required:** Yes — ADMIN or WAREHOUSE\n**Required:** quantity (integer > 0), reason (non-empty string)\n**Expected:** 200 with updated product"
+          }
+        },
+        {
+          "name": "Stock OUT",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" },
+              { "key": "Content-Type",   "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/products/{{productId}}/stock-out",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "{{productId}}", "stock-out"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 10,\n  \"reason\": \"Internal use — maintenance department\"\n}"
+            },
+            "description": "Deduct stock from a product. Creates a StockMovement record (type: OUT).\n\n**Auth required:** Yes — ADMIN or WAREHOUSE\n**Required:** quantity (integer > 0), reason (non-empty string)\n**Protection:** Rejected with 400 if `quantity > currentStock` (negative stock not allowed)\n**Expected:** 200 with updated product"
+          }
+        },
+        {
+          "name": "Get Stock Movement History",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/products/{{productId}}/stock-movements",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "{{productId}}", "stock-movements"]
+            },
+            "description": "Returns full stock movement history for a product, ordered by most recent first.\n\n**Auth required:** Yes (any role)\n**Response includes:** product, quantity, type (IN/OUT), reason, createdBy user, timestamp"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Challans",
+      "item": [
+        {
+          "name": "List Challans",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/challans?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["challans"],
+              "query": [
+                { "key": "page",   "value": "1" },
+                { "key": "limit",  "value": "10" },
+                { "key": "search", "value": "", "disabled": true, "description": "Search by challan number" },
+                { "key": "status", "value": "", "disabled": true, "description": "DRAFT | CONFIRMED | CANCELLED" }
+              ]
+            },
+            "description": "Returns paginated list of challans with customer and item details.\n\n**Auth required:** Yes (any role)\n**Supports:** search by challan number, status filter"
+          }
+        },
+        {
+          "name": "List Challans — Filter DRAFT",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/challans?status=DRAFT",
+              "host": ["{{baseUrl}}"],
+              "path": ["challans"],
+              "query": [{ "key": "status", "value": "DRAFT" }]
+            },
+            "description": "Filter challans by DRAFT status."
+          }
+        },
+        {
+          "name": "Get Challan Summary",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/challans/summary",
+              "host": ["{{baseUrl}}"],
+              "path": ["challans", "summary"]
+            },
+            "description": "Returns counts of challans by status and total quantity across all confirmed challans.\n\n**Auth required:** Yes (any role)\n**Used by:** Dashboard Challan Overview widget"
+          }
+        },
+        {
+          "name": "Get Challan by ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/challans/{{challanId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["challans", "{{challanId}}"]
+            },
+            "description": "Returns full challan details including customer, items (with product snapshot), and creator.\n\n**Auth required:** Yes (any role)"
+          }
+        },
+        {
+          "name": "Create Challan (Draft — Multi-Product)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.success && json.data && json.data.id) {",
+                  "  pm.collectionVariables.set('challanId', json.data.id);",
+                  "  console.log('challanId captured:', json.data.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" },
+              { "key": "Content-Type",   "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/challans", "host": ["{{baseUrl}}"], "path": ["challans"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": \"{{customerId}}\",\n  \"items\": [\n    {\n      \"productId\": \"{{productId}}\",\n      \"quantity\": 5\n    }\n  ]\n}"
+            },
+            "description": "Create a new challan in DRAFT status. Captures `challanId`.\n\n**Auth required:** Yes — ADMIN or SALES\n**Required:** customerId (UUID), items[] (min 1 item), each item: productId (UUID) + quantity (int > 0)\n**Pre-creation checks:** customer exists, no duplicate products, stock available for each item\n**Product snapshot:** productName, sku, unitPrice are stored at creation time\n**Challan number:** Auto-generated (CH-<timestamp>)\n**Expected:** 201\n**Insufficient stock:** 400 with product details"
+          }
+        },
+        {
+          "name": "Confirm Challan",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/challans/{{challanId}}/confirm",
+              "host": ["{{baseUrl}}"],
+              "path": ["challans", "{{challanId}}", "confirm"]
+            },
+            "description": "Confirm a DRAFT challan. Stock is deducted atomically inside a database transaction.\n\n**Auth required:** Yes — ADMIN or SALES\n**Transition:** DRAFT → CONFIRMED\n**Invalid transition:** CONFIRMED or CANCELLED challan → 400\n**Stock deduction:** Atomic — full rollback if any step fails\n**Expected:** 200 with updated challan"
+          }
+        },
+        {
+          "name": "Cancel Challan",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/challans/{{challanId}}/cancel",
+              "host": ["{{baseUrl}}"],
+              "path": ["challans", "{{challanId}}", "cancel"]
+            },
+            "description": "Cancel a DRAFT challan. No stock is deducted or returned (DRAFT never deducted stock).\n\n**Auth required:** Yes — ADMIN or SALES\n**Transition:** DRAFT → CANCELLED only\n**Invalid transition:** CONFIRMED challan cannot be cancelled → 400\n**Expected:** 200"
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Follow-Ups",
+      "item": [
+        {
+          "name": "Get All Follow-Ups (Dashboard)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/followups",
+              "host": ["{{baseUrl}}"],
+              "path": ["followups"]
+            },
+            "description": "Returns all follow-ups across all customers. Used by the Dashboard widget.\n\n**Auth required:** Yes — ADMIN or SALES only\n**WAREHOUSE / ACCOUNTS:** 403"
+          }
+        },
+        {
+          "name": "Get Follow-Up by ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/followups/{{followUpId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["followups", "{{followUpId}}"]
+            },
+            "description": "Returns a single follow-up by ID.\n\n**Auth required:** Yes — ADMIN or SALES"
+          }
+        },
+        {
+          "name": "Get Customer Follow-Ups",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/customers/{{customerId}}/follow-ups",
+              "host": ["{{baseUrl}}"],
+              "path": ["customers", "{{customerId}}", "follow-ups"]
+            },
+            "description": "Returns all follow-ups for a specific customer, ordered newest first.\n\n**Auth required:** Yes (any role)\n**Used by:** Customer Details page"
+          }
+        },
+        {
+          "name": "Create Follow-Up",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.success && json.data && json.data.id) {",
+                  "  pm.collectionVariables.set('followUpId', json.data.id);",
+                  "  console.log('followUpId captured:', json.data.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" },
+              { "key": "Content-Type",   "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/customers/{{customerId}}/follow-ups",
+              "host": ["{{baseUrl}}"],
+              "path": ["customers", "{{customerId}}", "follow-ups"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note\": \"Discuss Q3 order renewal and pricing terms.\",\n  \"followUpAt\": \"2026-09-15T10:30:00.000Z\",\n  \"assignedToId\": \"{{userId}}\"\n}"
+            },
+            "description": "Create a follow-up for a customer. Captures `followUpId`.\n\n**Auth required:** Yes — ADMIN or SALES\n**Required:** note (non-empty string)\n**Optional:** followUpAt (ISO datetime), assignedToId (UUID of ADMIN/SALES user)\n**Default status:** PENDING\n**Overdue:** Derived on frontend — not a database status\n**Expected:** 201"
+          }
+        },
+        {
+          "name": "Update Follow-Up",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" },
+              { "key": "Content-Type",   "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/followups/{{followUpId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["followups", "{{followUpId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"note\": \"Updated: confirmed meeting for Q3 renewal.\",\n  \"followUpAt\": \"2026-09-16T11:00:00.000Z\"\n}"
+            },
+            "description": "Update note, followUpAt, or assignedToId for a follow-up. All fields optional.\n\n**Auth required:** Yes — ADMIN or SALES\n**Expected:** 200 or 404"
+          }
+        },
+        {
+          "name": "Update Follow-Up Status — Complete",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" },
+              { "key": "Content-Type",   "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/followups/{{followUpId}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["followups", "{{followUpId}}", "status"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"COMPLETED\"\n}"
+            },
+            "description": "Change follow-up status.\n\n**Auth required:** Yes — ADMIN or SALES\n**status:** PENDING | COMPLETED | CANCELLED\n**Reopen:** Set status back to PENDING from COMPLETED or CANCELLED\n**Expected:** 200\n**Note:** OVERDUE is not a valid API status — it is derived on the frontend only."
+          }
+        },
+        {
+          "name": "Update Follow-Up Status — Cancel",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" },
+              { "key": "Content-Type",   "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/followups/{{followUpId}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["followups", "{{followUpId}}", "status"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"CANCELLED\"\n}"
+            },
+            "description": "Cancel a follow-up."
+          }
+        },
+        {
+          "name": "Update Follow-Up Status — Reopen",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" },
+              { "key": "Content-Type",   "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/followups/{{followUpId}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["followups", "{{followUpId}}", "status"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"PENDING\"\n}"
+            },
+            "description": "Reopen a completed or cancelled follow-up by setting status back to PENDING."
+          }
+        },
+        {
+          "name": "Delete Follow-Up",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/followups/{{followUpId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["followups", "{{followUpId}}"]
+            },
+            "description": "Permanently delete a follow-up.\n\n**Auth required:** Yes — ADMIN only\n**Expected:** 200 or 404"
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Users",
+      "item": [
+        {
+          "name": "Get Assignable Users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/users/assignable",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "assignable"]
+            },
+            "description": "Returns ADMIN and SALES users available as follow-up assignees.\n\n**Auth required:** Yes — ADMIN or SALES\n**WAREHOUSE:** 403\n**ACCOUNTS:** 403\n**Unauthenticated:** 401\n**Response fields:** id, name, email, role only (no passwordHash)\n**Used by:** Follow-up create/edit assignee dropdown"
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Dashboard",
+      "description": "The dashboard is composed from multiple existing API endpoints. There is no dedicated /api/dashboard route. The frontend aggregates these calls.",
+      "item": [
+        {
+          "name": "Dashboard — KPI: Customers",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/customers?page=1&limit=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["customers"],
+              "query": [
+                { "key": "page",  "value": "1" },
+                { "key": "limit", "value": "1" }
+              ]
+            },
+            "description": "Fetch total customer count (use `total` from response metadata).\n\n**Used by:** Dashboard KPI — Total Customers"
+          }
+        },
+        {
+          "name": "Dashboard — KPI: Products",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/products?page=1&limit=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"],
+              "query": [
+                { "key": "page",  "value": "1" },
+                { "key": "limit", "value": "1" }
+              ]
+            },
+            "description": "Fetch total product count (use `total` from response metadata).\n\n**Used by:** Dashboard KPI — Total Products"
+          }
+        },
+        {
+          "name": "Dashboard — Low Stock",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/products/low-stock",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "low-stock"]
+            },
+            "description": "Returns products at or below their minimum stock threshold.\n\n**Used by:** Dashboard KPI — Low Stock Items, Low Stock Alert list"
+          }
+        },
+        {
+          "name": "Dashboard — Challan Summary",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/challans/summary",
+              "host": ["{{baseUrl}}"],
+              "path": ["challans", "summary"]
+            },
+            "description": "Returns { total, draft, confirmed, cancelled, totalQuantity }.\n\n**Used by:** Dashboard KPI — Total Challans, Challan Overview"
+          }
+        },
+        {
+          "name": "Dashboard — Recent Challans",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/challans?page=1&limit=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["challans"],
+              "query": [
+                { "key": "page",  "value": "1" },
+                { "key": "limit", "value": "5" }
+              ]
+            },
+            "description": "Fetch the 5 most recent challans.\n\n**Used by:** Dashboard — Recent Challans table"
+          }
+        },
+        {
+          "name": "Dashboard — Today's Follow-Ups",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{authToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/followups",
+              "host": ["{{baseUrl}}"],
+              "path": ["followups"]
+            },
+            "description": "Fetch all follow-ups. The frontend filters for today's due and overdue items client-side.\n\n**Auth required:** Yes — ADMIN or SALES\n**Used by:** Dashboard — Today's Follow-Ups widget"
+          }
+        }
+      ]
+    }
+  ]
+}
